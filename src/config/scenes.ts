@@ -18,7 +18,7 @@ export const SCENES: SceneDefinition[] = [
     hash: 'tent',
     title: 'Полевая палатка военкора',
     shortTitle: 'Штабная палатка',
-    badge: 'Штаб 350-го гв. ПДП',
+    badge: '--',
     description: 'Интерактивная штабная палатка: выберите предмет на столе для перехода в зал',
     cameraPosition: [0, 1.45, 3.2],
     cameraTarget: [0, 0.85, 0.4],
