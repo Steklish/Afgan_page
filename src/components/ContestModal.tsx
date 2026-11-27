@@ -1,4 +1,5 @@
 import { X, BookOpen, Volume2, MapPin, FileText } from 'lucide-react';
+import { assetUrl } from '../config/assets';
 
 export type SectionKey = 'biography' | 'audio' | 'memory' | 'sources';
 
@@ -36,7 +37,7 @@ export function ContestModal({ activeModal, onClose }: ContestModalProps) {
             <div>
               <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '1rem' }}>
                 <img
-                  src="./images/hero_photo.png"
+                  src={assetUrl('./images/hero_photo.png')}
                   alt="Алексей Рэмович Козлов"
                   onError={(e) => {
                     (e.currentTarget as HTMLElement).style.display = 'none';
@@ -80,7 +81,7 @@ export function ContestModal({ activeModal, onClose }: ContestModalProps) {
                 Аудиозапись воспоминаний сослуживцев, солдатских песен у костра и первых композиций
                 легендарного ансамбля «Голубые береты» времён Афганской войны (1985–1986 гг.).
               </p>
-              <audio className="modal-media" controls src="./audio/voice_archive.mp3">
+              <audio className="modal-media" controls src={assetUrl('./audio/voice_archive.mp3')}>
                 Ваш браузер не поддерживает элемент audio.
               </audio>
               <p className="modal-note">

@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, useTexture, Html, Preload } from '@react-three/drei';
 import * as THREE from 'three';
@@ -7,23 +7,30 @@ import {
   RotateCw,
   Compass,
   FileText,
-  Images
+  Images,
+  Shield,
+  Camera
 } from 'lucide-react';
 
 import { SCENES, type SceneKey, getSceneByHash } from './config/scenes';
 import { MEDALS_DATA } from './config/medals';
 import { CAMERAS_DATA } from './config/cameras';
+import { loadAlbumPhotos, type AlbumPhoto } from './config/album';
+import { assetUrl } from './config/assets';
 
 import { TentScene } from './scenes/TentScene';
-import { MedalsScene } from './scenes/MedalsScene';
-import { AlbumScene } from './scenes/AlbumScene';
-import { CamerasScene } from './scenes/CamerasScene';
-import { Panorama360Scene } from './scenes/Panorama360Scene';
+const MedalsScene = lazy(() => import('./scenes/MedalsScene').then((m) => ({ default: m.MedalsScene })));
+const AlbumScene = lazy(() => import('./scenes/AlbumScene').then((m) => ({ default: m.AlbumScene })));
+const CamerasScene = lazy(() => import('./scenes/CamerasScene').then((m) => ({ default: m.CamerasScene })));
+const Panorama360Scene = lazy(() =>
+  import('./scenes/Panorama360Scene').then((m) => ({ default: m.Panorama360Scene }))
+);
 
 import { ContestModal, type SectionKey } from './components/ContestModal';
-import { LightboxModal, type AlbumPhoto } from './components/LightboxModal';
+import { LightboxModal } from './components/LightboxModal';
 import { MagazineModal } from './components/MagazineModal';
 import { SceneErrorBoundary } from './components/SceneErrorBoundary';
+import { GlossaryText } from './components/GlossaryTerm';
 
 // Панорамный фон (Skybox)
 function PanoramaSkybox({ url }: { url: string }) {
@@ -44,8 +51,8 @@ function PanoramaSkybox({ url }: { url: string }) {
   return null;
 }
 
-useTexture.preload('./images/360_night.png');
-useTexture.preload('./images/360_01.webp');
+useTexture.preload(assetUrl('./images/360_night.png'));
+useTexture.preload(assetUrl('./images/360_01.webp'));
 
 // Контроллер камеры с плавной адаптацией под активную сцену
 function CameraRig({ sceneKey }: { sceneKey: SceneKey }) {
@@ -62,9 +69,6 @@ function CameraRig({ sceneKey }: { sceneKey: SceneKey }) {
 
   return null;
 }
-
-useTexture.preload('./images/360_night.png');
-useTexture.preload('./images/360_01.webp');
 
 export default function App() {
   // Навигация и синхронизация с URL Hash
@@ -93,8 +97,7 @@ export default function App() {
 
   // Загрузка метаданных альбома
   useEffect(() => {
-    fetch('./album/album.json')
-      .then((res) => res.json())
+    loadAlbumPhotos()
       .then((data) => setPhotos(data))
       .catch((err) => console.error('Error loading album.json:', err));
   }, []);
@@ -124,7 +127,8 @@ export default function App() {
 
   const isAnyModalOpen = activeContestModal !== null || isLightboxOpen || isMagazineModalOpen;
   const isNightTent = currentSceneKey === 'tent';
-  const skyboxUrl = isNightTent ? './images/360_night.png' : './images/360_01.webp';
+  const useNightSkybox = currentSceneKey !== 'panorama360';
+  const skyboxUrl = assetUrl(useNightSkybox ? './images/360_night.png' : './images/360_01.webp');
 
   return (
     <div
@@ -153,7 +157,7 @@ export default function App() {
               title="Вернуться в штабную палатку"
             >
               <ArrowLeft size={16} />
-              <span>← В штабную палатку</span>
+              <span>В штабную палатку</span>
             </button>
             <div className="subscene-title-wrap">
               <h2>{currentSceneDef.title}</h2>
@@ -165,11 +169,54 @@ export default function App() {
 
       {/* 2. Правая музейная карточка экспоната */}
       {currentSceneKey === 'medals' && (
-        <div className="museum-card">
-          <div className="museum-card-tag">Наградной формуляр</div>
-          <h3>{activeMedal.title}</h3>
-          <div className="museum-card-subtitle">{activeMedal.subtitle} ({activeMedal.year} г.)</div>
-          <p>{activeMedal.citation}</p>
+        <div className="museum-card museum-card--rich">
+          <div className="museum-card-top">
+            <div className="museum-card-tag">Наградной формуляр</div>
+            <span className="salang-interactive-hint">наведите на термины</span>
+          </div>
+
+          <h3>
+            <GlossaryText text={activeMedal.title} placement="bottom" align="right" />
+          </h3>
+          <div className="museum-card-subtitle-row">
+            <span className="museum-card-subtitle">
+              <GlossaryText text={activeMedal.subtitle} placement="bottom" align="right" />
+            </span>
+            <div className="museum-ribbon-bar" title="Лента / колодка награды">
+              {activeMedal.ribbonColors.map((col, idx) => (
+                <span key={idx} style={{ backgroundColor: col }} />
+              ))}
+            </div>
+          </div>
+
+          <div className="museum-telemetry-grid">
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">{activeMedal.year}</span>
+              <span className="salang-stat-label">Год вручения</span>
+            </div>
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">
+                <GlossaryText text={activeMedal.authority} placement="bottom" align="right" />
+              </span>
+              <span className="salang-stat-label">Ведомство</span>
+            </div>
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">{activeMedal.categoryLabel}</span>
+              <span className="salang-stat-label">Статус</span>
+            </div>
+          </div>
+
+          <p>
+            <GlossaryText text={activeMedal.citation} placement="top" align="right" />
+          </p>
+
+          <div className="museum-callout">
+            <Shield size={15} />
+            <span>
+              <GlossaryText text={activeMedal.contextNote} placement="top" align="right" />
+            </span>
+          </div>
+
           <div className="museum-card-note">
             <span>3D-файл (GLB):</span>
             <code>{activeMedal.modelFile}</code>
@@ -178,16 +225,62 @@ export default function App() {
       )}
 
       {currentSceneKey === 'cameras' && (
-        <div className="museum-card">
-          <div className="museum-card-tag">Фотоаппаратура военкора</div>
-          <h3>{activeCamera.name}</h3>
-          <div className="museum-card-subtitle">{activeCamera.type}</div>
-          <p>{activeCamera.story}</p>
-          <div style={{ marginTop: '0.5rem', fontSize: '0.78rem', color: '#cbd5e1', lineHeight: '1.4' }}>
-            <div><strong>Объектив:</strong> {activeCamera.lens}</div>
-            <div><strong>Затвор:</strong> {activeCamera.shutter}</div>
-            <div><strong>Пленка:</strong> {activeCamera.filmType}</div>
+        <div className="museum-card museum-card--rich">
+          <div className="museum-card-top">
+            <div className="museum-card-tag">Фотоаппаратура военкора</div>
+            <span className="salang-interactive-hint">наведите на термины</span>
           </div>
+
+          <h3>
+            <GlossaryText text={activeCamera.name} placement="bottom" align="right" />
+          </h3>
+          <div className="museum-card-subtitle">
+            <GlossaryText text={activeCamera.type} placement="bottom" align="right" />
+          </div>
+
+          <div className="museum-telemetry-grid">
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">{activeCamera.era}</span>
+              <span className="salang-stat-label">Годы выпуска</span>
+            </div>
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">{activeCamera.apertureSummary}</span>
+              <span className="salang-stat-label">Оптика</span>
+            </div>
+            <div className="salang-stat-box">
+              <span className="salang-stat-value">
+                <GlossaryText text={activeCamera.filmShort} placement="bottom" align="right" />
+              </span>
+              <span className="salang-stat-label">Формат</span>
+            </div>
+          </div>
+
+          <div className="museum-specs-list">
+            <div>
+              <strong>Объектив:</strong>{' '}
+              <GlossaryText text={activeCamera.lens} placement="top" align="right" />
+            </div>
+            <div>
+              <strong>Затвор:</strong>{' '}
+              <GlossaryText text={activeCamera.shutter} placement="top" align="right" />
+            </div>
+            <div>
+              <strong>Пленка:</strong>{' '}
+              <GlossaryText text={activeCamera.filmType} placement="top" align="right" />
+            </div>
+          </div>
+
+          <p>
+            <GlossaryText text={activeCamera.story} placement="top" align="right" />
+          </p>
+
+          <div className="museum-callout">
+            <Camera size={15} />
+            <span>
+              <GlossaryText text={activeCamera.fieldNote} placement="top" align="right" />
+            </span>
+          </div>
+
           <div className="museum-card-note">
             <span>3D-модель:</span>
             <code>{activeCamera.modelFile ? activeCamera.modelFile : 'Историческая 3D-реконструкция'}</code>
@@ -212,7 +305,7 @@ export default function App() {
             }}
           >
             <Images size={16} />
-            Смотреть все 16 фото с описанием
+            {photos.length > 0 ? `Смотреть все ${photos.length} фото` : 'Открыть фотоальбом'}
           </button>
         </div>
       )}
@@ -318,7 +411,7 @@ export default function App() {
             </div>
           </Html>
         }>
-          {/* Панорама перевала: ночная 360_night.png для палатки, дневная для остальных сцен */}
+          {/* Панорама перевала: дневная только для 360° панорамы, ночная 360_night.png для остальных сцен */}
           <PanoramaSkybox url={skyboxUrl} />
           <CameraRig sceneKey={currentSceneKey} />
 
@@ -374,20 +467,20 @@ export default function App() {
           {currentSceneKey === 'album' && (
             <SceneErrorBoundary resetKey="album">
               <AlbumScene
+                photos={photos}
                 onOpenLightbox={(idx) => {
                   setCurrentPhotoIndex(idx);
                   setIsLightboxOpen(true);
                 }}
-                onSelectSection={setActiveContestModal}
                 hidden={isAnyModalOpen}
               />
               <OrbitControls
                 enablePan={true}
-                minDistance={1.8}
-                maxDistance={7}
-                target={[0, 0.2, 0]}
+                minDistance={0.5}
+                maxDistance={10.5}
+                target={[0, 0, 0]}
                 autoRotate={autoRotate}
-                autoRotateSpeed={0.5}
+                autoRotateSpeed={0.4}
               />
             </SceneErrorBoundary>
           )}
@@ -419,6 +512,7 @@ export default function App() {
                 hidden={isAnyModalOpen}
               />
               <OrbitControls
+                makeDefault
                 enablePan={false}
                 enableZoom={false}
                 rotateSpeed={-0.6}
@@ -455,6 +549,10 @@ export default function App() {
         onClose={() => setIsMagazineModalOpen(false)}
         onSelectIndex={setCurrentMagazineIndex}
       />
+
+      {/* 11. Поверхностные ретро-слои (плёночное зерно и потёртости) */}
+      <div className="retro-noise-overlay" aria-hidden="true" />
+      <div className="retro-screen-damage-overlay" aria-hidden="true" />
     </div>
   );
 }

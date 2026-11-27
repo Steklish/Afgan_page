@@ -42,9 +42,9 @@ export const SCENES: SceneDefinition[] = [
     shortTitle: 'Фотоальбом',
     badge: '16 авторских фото',
     description: 'Полный авторский фотоальбом военкора 4-й роты (1984–1986 гг.)',
-    cameraPosition: [0, 0.5, 3.2],
-    cameraTarget: [0, 0.15, 0],
-    fov: 44
+    cameraPosition: [0, 0.5, 6.4],
+    cameraTarget: [0, 0, 0],
+    fov: 48
   },
   {
     key: 'cameras',

@@ -30,7 +30,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Sync media assets to Cloudflare R2 (when configured)
+        if: ${{ vars.VITE_CDN_URL != '' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run cdn:sync
+
       - name: Build project
+        env:
+          VITE_CDN_URL: ${{ vars.VITE_CDN_URL }}
         run: npm run build
 
       - name: Upload artifact

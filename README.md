@@ -24,6 +24,19 @@ npm run preview
 
 ---
 
+## ⚡ Оптимизация и раздача медиа через Cloudflare CDN (R2 + Workers)
+
+Для ускорения загрузки тяжёлых 3D-моделей (`.glb`), 360° панорам и фотоархива (~138 МБ) в проекте настроен Cloudflare R2 бакет `afgan-page-assets` и CDN-воркер:
+
+- `npm run cdn:sync:dry` — предпросмотр файлов, которые будут отправлены в Cloudflare R2;
+- `npm run cdn:sync` — загрузка ресурсов из `public/` в R2 с `Cache-Control` и CORS;
+- `npm run cdn:deploy-worker` — деплой Cloudflare Worker (`workers/cdn-worker.js`) с Edge-кэшем и поддержкой Range-запросов;
+- `npm run build:cdn` — сборка с подключённым `VITE_CDN_URL`.
+
+Подробная пошаговая инструкция по настройке и управлению ресурсами: [docs/CLOUDFLARE_CDN_GUIDE.md](docs/CLOUDFLARE_CDN_GUIDE.md).
+
+---
+
 ## 📂 Структура медиафайлов (`public/`)
 
 Разместите материалы в соответствующие папки внутри каталога `public/`:

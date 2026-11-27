@@ -1,14 +1,8 @@
 import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Calendar, MapPin } from 'lucide-react';
+import type { AlbumPhoto } from '../config/album';
 
-export interface AlbumPhoto {
-  id: number;
-  title: string;
-  year: string;
-  location: string;
-  description: string;
-  src: string;
-}
+export type { AlbumPhoto };
 
 interface LightboxModalProps {
   photos: AlbumPhoto[];
@@ -45,6 +39,7 @@ export function LightboxModal({
   if (!isOpen || photos.length === 0) return null;
 
   const current = photos[currentIndex];
+  const displayName = current.name || `Снимок № ${currentIndex + 1}`;
 
   const handlePrev = () => {
     onSelectIndex((currentIndex - 1 + photos.length) % photos.length);
@@ -60,10 +55,14 @@ export function LightboxModal({
         {/* Top Header */}
         <div className="lightbox-header">
           <div className="lightbox-title-block">
-            <h3>{current.title}</h3>
+            {current.name && <h3>{current.name}</h3>}
             <div className="lightbox-meta">
-              <span><Calendar size={13} /> {current.year} г.</span>
-              <span><MapPin size={13} /> {current.location}</span>
+              {current.year && (
+                <span><Calendar size={13} /> {current.year} г.</span>
+              )}
+              {current.location && (
+                <span><MapPin size={13} /> {current.location}</span>
+              )}
               <span className="lightbox-counter">{currentIndex + 1} / {photos.length}</span>
             </div>
           </div>
@@ -79,8 +78,10 @@ export function LightboxModal({
           </button>
 
           <div className="lightbox-image-wrapper">
-            <img src={current.src} alt={current.title} className="lightbox-image" />
-            <p className="lightbox-caption">{current.description}</p>
+            <img src={current.src} alt={displayName} className="lightbox-image" />
+            {current.description && (
+              <p className="lightbox-caption">{current.description}</p>
+            )}
           </div>
 
           <button className="lightbox-nav-btn next" onClick={handleNext} aria-label="Следующее фото">
@@ -90,16 +91,19 @@ export function LightboxModal({
 
         {/* Thumbnail Strip */}
         <div className="lightbox-thumbs">
-          {photos.map((p, idx) => (
-            <button
-              key={p.id}
-              className={`lightbox-thumb-btn ${idx === currentIndex ? 'active' : ''}`}
-              onClick={() => onSelectIndex(idx)}
-              title={p.title}
-            >
-              <img src={p.src} alt={p.title} />
-            </button>
-          ))}
+          {photos.map((p, idx) => {
+            const thumbLabel = p.name || `Снимок № ${idx + 1}`;
+            return (
+              <button
+                key={p.id}
+                className={`lightbox-thumb-btn ${idx === currentIndex ? 'active' : ''}`}
+                onClick={() => onSelectIndex(idx)}
+                title={thumbLabel}
+              >
+                <img src={p.src} alt={thumbLabel} />
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

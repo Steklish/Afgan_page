@@ -6,8 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:cdn": "node -e \"process.env.VITE_CDN_URL = process.env.VITE_CDN_URL || 'https://pub-b982cf9be1e64dacb04c8bd37c96d89c.r2.dev'; require('child_process').execSync('npm run build', { stdio: 'inherit', env: process.env });\"",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cdn:sync": "node scripts/sync-r2.mjs",
+    "cdn:sync:dry": "node scripts/sync-r2.mjs --dry-run",
+    "cdn:deploy-worker": "npx wrangler deploy"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

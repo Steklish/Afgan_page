@@ -3,6 +3,7 @@ import { useGLTF, Center } from '@react-three/drei';
 import { Hotspot } from '../components/Hotspot';
 import { MagazineTableItem } from '../components/MagazineTableItem';
 import { MAGAZINES_DATA } from '../config/magazines';
+import { assetUrl } from '../config/assets';
 import type { SceneKey } from '../config/scenes';
 import type { SectionKey } from '../components/ContestModal';
 import {
@@ -25,7 +26,7 @@ interface TentSceneProps {
 
 // Базовая 3D-модель палаточного лагеря (public/models/tent.glb)
 function TentBaseModel() {
-  const { scene } = useGLTF('./models/tent.glb');
+  const { scene } = useGLTF(assetUrl('./models/tent.glb'));
 
   useEffect(() => {
     scene.traverse((child: any) => {
@@ -44,7 +45,7 @@ function TentBaseModel() {
   return <primitive object={scene} />;
 }
 
-useGLTF.preload('./models/tent.glb');
+useGLTF.preload(assetUrl('./models/tent.glb'));
 
 // 3D-модель настольной лампы военкора (public/models/desk_lamp.glb)
 function DeskLamp({
@@ -58,7 +59,7 @@ function DeskLamp({
   scale?: number;
   lightIntensity?: number;
 }) {
-  const { scene } = useGLTF('./models/desk_lamp.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/desk_lamp.glb'), './draco/');
 
   const lampScene = useMemo(() => {
     const clone = scene.clone(true);
@@ -105,7 +106,7 @@ function DeskLamp({
   );
 }
 
-useGLTF.preload('./models/desk_lamp.glb', './draco/');
+useGLTF.preload(assetUrl('./models/desk_lamp.glb'), './draco/');
 
 // Аутентичный деревянный полевой стол военкора (public/models/old_table.glb)
 function OldTable({
@@ -115,7 +116,7 @@ function OldTable({
   position?: [number, number, number];
   rotation?: [number, number, number];
 }) {
-  const { scene } = useGLTF('./models/old_table.glb');
+  const { scene } = useGLTF(assetUrl('./models/old_table.glb'));
 
   // Клонируем сцену, чтобы каждый стол был независимым объектом в сцене Three.js
   const tableClone = useMemo(() => {
@@ -144,7 +145,7 @@ function OldTable({
   );
 }
 
-useGLTF.preload('./models/old_table.glb');
+useGLTF.preload(assetUrl('./models/old_table.glb'));
 
 // Второй деревянный стол с периодикой и публикациями о военкоре (public/models/magazines)
 function PressDesk({
@@ -296,7 +297,7 @@ function MedalsTrayItem({ position, onClick }: { position: [number, number, numb
 // 2. 3D-модель фотоаппарата военкора (public/models/generic_camera.glb)
 function CameraDeskItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
   const [hovered, setHovered] = useState(false);
-  const { scene } = useGLTF('./models/generic_camera.glb');
+  const { scene } = useGLTF(assetUrl('./models/generic_camera.glb'));
   const scale_no_hover = 2.3;
   const scale_hover = scale_no_hover + 0.2;
 
@@ -323,12 +324,12 @@ function CameraDeskItem({ position, onClick }: { position: [number, number, numb
   );
 }
 
-useGLTF.preload('./models/generic_camera.glb');
+useGLTF.preload(assetUrl('./models/generic_camera.glb'));
 
 // 3. 3D-модель фотоальбома «Афганский репортаж» (public/models/album.glb)
 function AlbumModelItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
   const [hovered, setHovered] = useState(false);
-  const { scene } = useGLTF('./models/album.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/album.glb'), './draco/');
 
   useEffect(() => {
     scene.traverse((child: any) => {
@@ -353,7 +354,7 @@ function AlbumModelItem({ position, onClick }: { position: [number, number, numb
   );
 }
 
-useGLTF.preload('./models/album.glb', './draco/');
+useGLTF.preload(assetUrl('./models/album.glb'), './draco/');
 
 // 4. Полевая карта и документы военкора
 function MapAndPapersItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
@@ -388,7 +389,7 @@ function MilitaryBox({
   rotation?: [number, number, number];
   scale?: number;
 }) {
-  const { scene } = useGLTF('./models/military_box.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/military_box.glb'), './draco/');
   const boxClone = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((child: any) => {
@@ -409,7 +410,7 @@ function MilitaryBox({
   );
 }
 
-useGLTF.preload('./models/military_box.glb', './draco/');
+useGLTF.preload(assetUrl('./models/military_box.glb'), './draco/');
 
 // 3D-модель полевого бинокля (public/models/binocular.glb)
 function BinocularsModel({
@@ -424,7 +425,7 @@ function BinocularsModel({
   onClick?: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
-  const { scene } = useGLTF('./models/binocular.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/binocular.glb'), './draco/');
   const binocClone = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((child: any) => {
@@ -458,7 +459,7 @@ function BinocularsModel({
   );
 }
 
-useGLTF.preload('./models/binocular.glb', './draco/');
+useGLTF.preload(assetUrl('./models/binocular.glb'), './draco/');
 
 // 3D-модель портрета 01 в рамке на подставке (public/models/portrait_01.glb)
 function Portrait01Model({
@@ -470,7 +471,7 @@ function Portrait01Model({
   rotation?: [number, number, number];
   scale?: number;
 }) {
-  const { scene } = useGLTF('./models/portrait_01.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/portrait_01.glb'), './draco/');
   const clone = useMemo(() => {
     const c = scene.clone(true);
     c.traverse((child: any) => {
@@ -491,7 +492,7 @@ function Portrait01Model({
   );
 }
 
-useGLTF.preload('./models/portrait_01.glb', './draco/');
+useGLTF.preload(assetUrl('./models/portrait_01.glb'), './draco/');
 
 // 3D-модель портрета 02 в рамке на подставке (public/models/portrait_02.glb)
 function Portrait02Model({
@@ -503,7 +504,7 @@ function Portrait02Model({
   rotation?: [number, number, number];
   scale?: number;
 }) {
-  const { scene } = useGLTF('./models/portrait_02.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/portrait_02.glb'), './draco/');
   const clone = useMemo(() => {
     const c = scene.clone(true);
     c.traverse((child: any) => {
@@ -524,7 +525,7 @@ function Portrait02Model({
   );
 }
 
-useGLTF.preload('./models/portrait_02.glb', './draco/');
+useGLTF.preload(assetUrl('./models/portrait_02.glb'), './draco/');
 
 // 6. Наблюдательный пункт: командирский бинокль на армейском ящике
 function BinocularsItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
@@ -554,7 +555,7 @@ function AcousticGuitar({
   onClick?: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
-  const { scene } = useGLTF('./models/acoustic_guitar.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/acoustic_guitar.glb'), './draco/');
   const guitarClone = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((child: any) => {
@@ -588,7 +589,7 @@ function AcousticGuitar({
   );
 }
 
-useGLTF.preload('./models/acoustic_guitar.glb', './draco/');
+useGLTF.preload(assetUrl('./models/acoustic_guitar.glb'), './draco/');
 
 // 3D-модель плетеной корзины с поленьями дров (public/models/wicker_basket_with_firewood.glb)
 function FirewoodBasket({
@@ -600,7 +601,7 @@ function FirewoodBasket({
   rotation?: [number, number, number];
   scale?: number;
 }) {
-  const { scene } = useGLTF('./models/wicker_basket_with_firewood.glb');
+  const { scene } = useGLTF(assetUrl('./models/wicker_basket_with_firewood.glb'));
   const basketClone = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((child: any) => {
@@ -621,7 +622,7 @@ function FirewoodBasket({
   );
 }
 
-useGLTF.preload('./models/wicker_basket_with_firewood.glb');
+useGLTF.preload(assetUrl('./models/wicker_basket_with_firewood.glb'));
 
 // 3D-модель автомата АК-74 (public/models/ak-74.glb)
 function Ak74Model({
@@ -636,7 +637,7 @@ function Ak74Model({
   onClick?: () => void;
 }) {
   const [hovered, setHovered] = useState(false);
-  const { scene } = useGLTF('./models/ak-74.glb', './draco/');
+  const { scene } = useGLTF(assetUrl('./models/ak-74.glb'), './draco/');
 
   const akClone = useMemo(() => {
     const clone = scene.clone(true);
@@ -677,7 +678,7 @@ function Ak74Model({
   );
 }
 
-useGLTF.preload('./models/ak-74.glb', './draco/');
+useGLTF.preload(assetUrl('./models/ak-74.glb'), './draco/');
 
 // 7. Костровой уголок: плетеная корзина с дровами и гитара военкора
 function CampfireCornerItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
