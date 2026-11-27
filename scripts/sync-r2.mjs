@@ -88,6 +88,7 @@ for (const [index, file] of allFiles.entries()) {
   execFileSync(
     npxCmd,
     [
+      '--yes',
       'wrangler',
       'r2',
       'object',
