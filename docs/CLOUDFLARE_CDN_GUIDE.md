@@ -8,14 +8,15 @@
 
 - **Account ID:** `93154cd48a6c12fcb866d973ebffb8f2`
 - **R2 Bucket:** `afgan-page-assets` (ID: `b982cf9be1e64dacb04c8bd37c96d89c`)
-- **Публичный CDN-домен R2 (включён):** `https://pub-b982cf9be1e64dacb04c8bd37c96d89c.r2.dev`
+- **CDN-воркер (подключён к продакшену):** `https://afgan-page-cdn.afgan-page.workers.dev`
+- **Прямой домен R2 (включён):** `https://pub-b982cf9be1e64dacb04c8bd37c96d89c.r2.dev`
 - **Политика CORS (`afgan-page-cdn-cors`):** разрешены `GET`/`HEAD` с любых источников (`*`) и открыты заголовки `Content-Length`, `Content-Range`, `Accept-Ranges`, `ETag`, `Cache-Control` для WebGL/Three.js.
 
 ### Как работает резолвер путей в коде
 
 Файл [src/config/assets.ts](../src/config/assets.ts) экспортирует функцию `assetUrl(path)`:
-- Если переменная сборки `VITE_CDN_URL` **не задана** — все ресурсы загружаются локально (`./models/...`, `./images/...`, `./album/...`), поэтому локальная разработка (`npm run dev`) работает офлайн без изменений.
-- Если `VITE_CDN_URL` **задана** — все пути к 3D-моделям, изображениям, журнальным сканам, альбому и аудио автоматически перенаправляются на Cloudflare CDN (с безопасным `encodeURI` для кириллических имён в `models/magazines/`).
+- В режиме локальной разработки (`npm run dev`, если `VITE_CDN_URL` не задана) ресурсы загружаются локально (`./models/...`, `./images/...`, `./album/...`) для мгновенной офлайн-работы.
+- В production-сборке (`npm run build` и GitHub Pages) по умолчанию используется **`https://afgan-page-cdn.afgan-page.workers.dev`** (либо адрес из `VITE_CDN_URL`) — все пути к 3D-моделям, изображениям, журнальным сканам, альбому и аудио автоматически идут через Cloudflare CDN (с `encodeURI` для кириллических имён).
 - Папка `public/draco/` (`draco_wasm_wrapper.js`, `draco_decoder.wasm`) **намеренно остаётся на одном домене с сайтом** (`./draco/`), так как браузеры запрещают запуск Web Worker с внешнего домена.
 
 ---

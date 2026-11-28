@@ -32,19 +32,18 @@ jobs:
 
       - name: Sync media assets to Cloudflare R2 (when configured)
         env:
-          VITE_CDN_URL: ${{ vars.VITE_CDN_URL }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -n "$VITE_CDN_URL" ] && [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             npm run cdn:sync
           else
-            echo "Skipping R2 sync (VITE_CDN_URL or CLOUDFLARE_API_TOKEN not configured)."
+            echo "Skipping R2 sync (CLOUDFLARE_API_TOKEN secret not configured)."
           fi
 
       - name: Build project
         env:
-          VITE_CDN_URL: ${{ vars.VITE_CDN_URL }}
+          VITE_CDN_URL: ${{ vars.VITE_CDN_URL || 'https://afgan-page-cdn.afgan-page.workers.dev' }}
         run: npm run build
 
       - name: Upload artifact

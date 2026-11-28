@@ -75,6 +75,12 @@ console.log(`${dryRun ? '[DRY RUN] ' : ''}Syncing ${allFiles.length} files (${to
 
 const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 
+function quoteWinArg(arg) {
+  if (process.platform !== 'win32') return arg;
+  if (!/[\s"&|<>^()]/.test(arg)) return arg;
+  return `"${arg.replace(/"/g, '\\"')}"`;
+}
+
 for (const [index, file] of allFiles.entries()) {
   const ext = extname(file.key).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
@@ -85,25 +91,26 @@ for (const [index, file] of allFiles.entries()) {
 
   if (dryRun) continue;
 
-  execFileSync(
-    npxCmd,
-    [
-      '--yes',
-      'wrangler',
-      'r2',
-      'object',
-      'put',
-      `${BUCKET}/${file.key}`,
-      '--file',
-      file.full,
-      '--content-type',
-      contentType,
-      '--cache-control',
-      cacheControl,
-      '--remote'
-    ],
-    { stdio: 'inherit' }
-  );
+  const wranglerArgs = [
+    '--yes',
+    'wrangler',
+    'r2',
+    'object',
+    'put',
+    `${BUCKET}/${file.key}`,
+    '--file',
+    file.full,
+    '--content-type',
+    contentType,
+    '--cache-control',
+    cacheControl,
+    '--remote'
+  ].map(quoteWinArg);
+
+  execFileSync(npxCmd, wranglerArgs, {
+    stdio: 'inherit',
+    shell: process.platform === 'win32'
+  });
 }
 
 console.log(dryRun ? 'Dry run complete.' : 'All assets synced to Cloudflare R2.');
