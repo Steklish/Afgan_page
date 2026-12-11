@@ -1,4 +1,4 @@
-import { X, BookOpen, Volume2, MapPin, FileText } from 'lucide-react';
+import { X, BookOpen, Music, MapPin, FileText } from 'lucide-react';
 import { assetUrl } from '../config/assets';
 
 export type SectionKey = 'biography' | 'audio' | 'memory' | 'sources';
@@ -17,12 +17,12 @@ export function ContestModal({ activeModal, onClose }: ContestModalProps) {
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             {activeModal === 'biography' && <BookOpen size={20} color="#ef4444" />}
-            {activeModal === 'audio' && <Volume2 size={20} color="#ef4444" />}
+            {activeModal === 'audio' && <Music size={20} color="#ef4444" />}
             {activeModal === 'memory' && <MapPin size={20} color="#ef4444" />}
             {activeModal === 'sources' && <FileText size={20} color="#ef4444" />}
             <h2>
               {activeModal === 'biography' && 'Биографический портрет и боевой путь'}
-              {activeModal === 'audio' && 'Голоса эпохи: воспоминания и поэзия'}
+              {activeModal === 'audio' && 'Историческая справка: «Голубые береты»'}
               {activeModal === 'memory' && 'Увековечение памяти о земляке'}
               {activeModal === 'sources' && 'Использованные источники и архивные фонды'}
             </h2>
@@ -78,15 +78,36 @@ export function ContestModal({ activeModal, onClose }: ContestModalProps) {
           {activeModal === 'audio' && (
             <div>
               <p>
-                Аудиозапись воспоминаний сослуживцев, солдатских песен у костра и первых композиций
-                легендарного ансамбля «Голубые береты» времён Афганской войны (1985–1986 гг.).
+                <strong>Историческая справка:</strong> связь гвардии рядового{' '}
+                <strong>Алексея Рэмовича Козлова</strong> с легендарным ансамблем ВДВ{' '}
+                <strong>«Голубые береты»</strong>.
               </p>
-              <audio className="modal-media" controls src={assetUrl('./audio/voice_archive.mp3')}>
-                Ваш браузер не поддерживает элемент audio.
-              </audio>
-              <p className="modal-note">
-                Подсказка: разместите аудиозапись в <code>public/audio/voice_archive.mp3</code>.
+
+              <ul style={{ paddingLeft: '1.25rem', marginTop: '0.75rem', lineHeight: '1.75' }}>
+                <li>
+                  <strong>Место создания:</strong> 350-й гвардейский парашютно-десантный полк
+                  103-й Витебской гвардейской дивизии ВДВ («полтинник»), Афганистан.
+                </li>
+                <li>
+                  <strong>Время основания:</strong> ноябрь 1985 года — в период срочной службы
+                  А. Р. Козлова (октябрь 1984 — апрель 1986 гг.).
+                </li>
+                <li>
+                  <strong>Роль в истории ансамбля:</strong> Алексей Козлов стал фотолетописцем
+                  первого состава «Голубых беретов», запечатлев на плёнку их первые концерты,
+                  солдатские песни у костра и боевые будни полка.
+                </li>
+              </ul>
+
+              <p style={{ marginTop: '0.75rem' }}>
+                Ансамбль зародился прямо в родном полку пулемётчика 4-й парашютно-десантной роты.
+                Благодаря объективам ФЭД-2 и «Зенит» Алексея Козлова сохранились редкие документальные
+                кадры становления коллектива, ставшего музыкальным символом воинов-интернационалистов.
               </p>
+
+              <div className="modal-note">
+                Раздел оформлен по материалам биографии А. Р. Козлова и архивных публикаций 350-го гв. ПДП.
+              </div>
             </div>
           )}
 
