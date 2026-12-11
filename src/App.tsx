@@ -165,7 +165,9 @@ export default function App() {
       className={`app-root ${hasBottomSelector ? 'app-root--has-selector' : ''} ${isAnyModalOpen ? 'modal-open' : ''}`}
       style={{ width: '100vw', height: '100vh', position: 'relative' }}
     >
-      <div className="medals-tactical-grid" aria-hidden="true" />
+      {(currentSceneKey === 'medals' || currentSceneKey === 'cameras') && (
+        <div className="medals-tactical-grid" aria-hidden="true" />
+      )}
       {/* 1. Верхняя навигационная панель выставки */}
       <div className={`header-overlay ${currentSceneKey === 'tent' ? 'tent-header-overlay' : ''}`}>
         {currentSceneKey === 'tent' ? (
