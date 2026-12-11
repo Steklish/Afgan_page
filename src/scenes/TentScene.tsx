@@ -1,9 +1,12 @@
 import { useState, useEffect, useMemo, Suspense } from 'react';
-import { useGLTF, Center } from '@react-three/drei';
+import { useGLTF, Center, useTexture } from '@react-three/drei';
+import * as THREE from 'three';
 import { Hotspot } from '../components/Hotspot';
 import { MagazineTableItem } from '../components/MagazineTableItem';
 import { MAGAZINES_DATA } from '../config/magazines';
+import { MEDALS_DATA } from '../config/medals';
 import { assetUrl } from '../config/assets';
+import { buildMedalReliefMaps } from '../utils/medalRelief';
 import type { SceneKey } from '../config/scenes';
 import type { SectionKey } from '../components/ContestModal';
 import {
@@ -231,65 +234,154 @@ function PressDesk({
   );
 }
 
-// 1. Планшет с боевыми наградами на столе
+// Миниатюра реальной награды с картой нормалей для настольного футляра
+function TrayMedalMiniature({
+  imageFile,
+  position,
+  size = 0.115
+}: {
+  imageFile: string;
+  position: [number, number, number];
+  size?: number;
+}) {
+  const sourceTex = useTexture(imageFile);
+
+  const maps = useMemo(() => {
+    const img = sourceTex.image as HTMLImageElement | undefined;
+    if (!img) return null;
+    return buildMedalReliefMaps(img, 256);
+  }, [sourceTex]);
+
+  useEffect(() => {
+    return () => {
+      maps?.dispose();
+    };
+  }, [maps]);
+
+  if (!maps) return null;
+
+  return (
+    <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
+      <planeGeometry args={[size, size, 16, 16]} />
+      <meshStandardMaterial
+        map={maps.albedoMap}
+        normalMap={maps.normalMap}
+        normalScale={new THREE.Vector2(1.8, 1.8)}
+        displacementMap={maps.displacementMap}
+        displacementScale={0.006}
+        roughnessMap={maps.roughnessMap}
+        metalness={0.62}
+        roughness={0.55}
+        transparent
+        alphaTest={0.1}
+      />
+    </mesh>
+  );
+}
+
+// 1. Планшет-футляр с боевыми наградами на столе
 function MedalsTrayItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
   const [hovered, setHovered] = useState(false);
+
+  const trayScale = hovered ? 1.04 : 1;
 
   return (
     <group
       position={position}
-      rotation={[-0.08, 0.15, 0]}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
+      rotation={[0.18, 0.18, 0]}
+      scale={[trayScale, trayScale, trayScale]}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={(e) => {
+        e.stopPropagation();
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
       onClick={onClick}
     >
-      {/* Бархатный планшет цвета бордо */}
-      <mesh castShadow receiveShadow>
-        <boxGeometry args={[0.36, 0.03, 0.28]} />
+      {/* Деревянное основание футляра (тёмный орех) */}
+      <mesh position={[0, 0, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.42, 0.022, 0.31]} />
+        <meshStandardMaterial color="#3b2316" roughness={0.65} metalness={0.12} />
+      </mesh>
+
+      {/* Бархатная подушка внутри футляра */}
+      <mesh position={[0, 0.014, 0]} receiveShadow>
+        <boxGeometry args={[0.37, 0.01, 0.26]} />
         <meshStandardMaterial
-          color={hovered ? '#991b1b' : '#7f1d1d'}
-          roughness={0.7}
-          metalness={0.1}
+          color={hovered ? '#881337' : '#6b141a'}
+          roughness={0.92}
+          metalness={0.04}
         />
       </mesh>
 
-      {/* Золотистая окантовка планшета */}
-      <mesh position={[0, 0.017, 0]}>
-        <boxGeometry args={[0.37, 0.005, 0.29]} />
-        <meshStandardMaterial color="#d97706" metalness={0.8} roughness={0.3} />
+      {/* Приподнятая деревянная рамка по периметру */}
+      <mesh position={[0, 0.019, -0.145]} castShadow receiveShadow>
+        <boxGeometry args={[0.42, 0.018, 0.02]} />
+        <meshStandardMaterial color="#4a2c1c" roughness={0.6} metalness={0.15} />
+      </mesh>
+      <mesh position={[0, 0.019, 0.145]} castShadow receiveShadow>
+        <boxGeometry args={[0.42, 0.018, 0.02]} />
+        <meshStandardMaterial color="#4a2c1c" roughness={0.6} metalness={0.15} />
+      </mesh>
+      <mesh position={[-0.2, 0.019, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.02, 0.018, 0.27]} />
+        <meshStandardMaterial color="#4a2c1c" roughness={0.6} metalness={0.15} />
+      </mesh>
+      <mesh position={[0.2, 0.019, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.02, 0.018, 0.27]} />
+        <meshStandardMaterial color="#4a2c1c" roughness={0.6} metalness={0.15} />
       </mesh>
 
-      {/* Медаль «За отвагу» (миниатюра) */}
-      <group position={[-0.09, 0.022, -0.03]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.035, 0.035, 0.007, 20]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.85} roughness={0.25} />
+      {/* Латунные угловые накладки и передняя табличка */}
+      {[
+        [-0.2, -0.145],
+        [0.2, -0.145],
+        [-0.2, 0.145],
+        [0.2, 0.145]
+      ].map(([cx, cz], idx) => (
+        <mesh key={idx} position={[cx, 0.022, cz]} castShadow>
+          <boxGeometry args={[0.032, 0.016, 0.032]} />
+          <meshStandardMaterial color="#d97706" metalness={0.88} roughness={0.26} />
         </mesh>
-        <mesh position={[0, 0.003, 0.055]}>
-          <boxGeometry args={[0.06, 0.004, 0.045]} />
-          <meshStandardMaterial color="#64748b" roughness={0.5} />
-        </mesh>
-      </group>
+      ))}
+      <mesh position={[0, 0.019, 0.156]} castShadow>
+        <boxGeometry args={[0.11, 0.012, 0.006]} />
+        <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.24} />
+      </mesh>
 
-      {/* Знак «Гвардия» (миниатюра со звездой) */}
-      <group position={[0.09, 0.022, -0.03]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.038, 0.038, 0.007, 5]} />
-          <meshStandardMaterial color="#dc2626" metalness={0.6} roughness={0.3} />
-        </mesh>
-        <mesh position={[0, 0.004, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.016, 0.016, 0.008, 16]} />
-          <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.2} />
-        </mesh>
-      </group>
+      {/* Подпорка-подставка сзади под наклон футляра */}
+      <mesh position={[0, -0.012, -0.11]} rotation={[0.35, 0, 0]} castShadow>
+        <boxGeometry args={[0.18, 0.03, 0.012]} />
+        <meshStandardMaterial color="#2c1a10" roughness={0.75} />
+      </mesh>
 
-      {/* Медаль «Воину-интернационалисту» */}
-      <group position={[0, 0.022, 0.05]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.032, 0.032, 0.007, 20]} />
-          <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.2} />
-        </mesh>
-      </group>
+      {/* 4 реальные награды с картами нормалей на бархатной подушке */}
+      <Suspense fallback={null}>
+        <TrayMedalMiniature
+          imageFile={MEDALS_DATA[0].imageFile}
+          position={[-0.088, 0.021, -0.056]}
+          size={0.115}
+        />
+        <TrayMedalMiniature
+          imageFile={MEDALS_DATA[1].imageFile}
+          position={[0.088, 0.021, -0.056]}
+          size={0.115}
+        />
+        <TrayMedalMiniature
+          imageFile={MEDALS_DATA[2].imageFile}
+          position={[-0.088, 0.021, 0.058]}
+          size={0.105}
+        />
+        <TrayMedalMiniature
+          imageFile={MEDALS_DATA[4].imageFile}
+          position={[0.088, 0.021, 0.058]}
+          size={0.115}
+        />
+      </Suspense>
     </group>
   );
 }
@@ -343,7 +435,7 @@ function AlbumModelItem({ position, onClick }: { position: [number, number, numb
   return (
     <group
       position={position}
-      rotation={[0, -0.06, 0]}
+      rotation={[0, -1.6, 0]}
       onPointerOver={() => setHovered(true)}
       onPointerOut={() => setHovered(false)}
       onClick={onClick}
@@ -355,29 +447,6 @@ function AlbumModelItem({ position, onClick }: { position: [number, number, numb
 }
 
 useGLTF.preload(assetUrl('./models/album.glb'), './draco/');
-
-// 4. Полевая карта и документы военкора
-function MapAndPapersItem({ position, onClick }: { position: [number, number, number]; onClick: () => void }) {
-  return (
-    <group position={position} rotation={[0, 0.06, 0]} onClick={onClick}>
-      {/* Развернутая топографическая карта */}
-      <mesh position={[0, 0, 0]} receiveShadow>
-        <boxGeometry args={[0.48, 0.004, 0.28]} />
-        <meshStandardMaterial color="#e2d9c8" roughness={0.9} />
-      </mesh>
-
-      {/* Линейка и карандаш */}
-      <mesh position={[-0.12, 0.005, 0.07]} rotation={[0, 0.25, 0]}>
-        <boxGeometry args={[0.16, 0.004, 0.015]} />
-        <meshStandardMaterial color="#d97706" roughness={0.5} />
-      </mesh>
-      <mesh position={[0.14, 0.005, -0.05]} rotation={[0, -0.35, 0]}>
-        <cylinderGeometry args={[0.003, 0.003, 0.14, 12]} />
-        <meshStandardMaterial color="#b91c1c" roughness={0.6} />
-      </mesh>
-    </group>
-  );
-}
 
 // 3D-модель армейского ящика (public/models/military_box.glb)
 function MilitaryBox({
@@ -717,11 +786,11 @@ export function TentScene({
 
       {/* Интерактивные предметы на столе */}
       <MedalsTrayItem
-        position={[-0.32, 0.802, 1.35]}
+        position={[-0.35, 0.818, 1.35]}
         onClick={() => onNavigate('medals')}
       />
       <AlbumModelItem
-        position={[0, 0.825, 1.35]}
+        position={[0.05, 0.825, 1.35]}
         onClick={onOpenAlbum}
       />
       <CameraDeskItem
@@ -758,12 +827,6 @@ export function TentScene({
       </group>
 
       {/* Предметы вокруг палаточного лагеря */}
-      {/* Личное дело и карта на штабной подставке слева от входа */}
-      <MapAndPapersItem
-        position={[-0.95, 0.75, 0.95]}
-        onClick={() => onSelectSection('biography')}
-      />
-
       {/* Костровой уголок и корзина с дровами слева */}
       <CampfireCornerItem
         position={[-1.55, 0, 0.1]}
