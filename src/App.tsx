@@ -15,7 +15,7 @@ import {
 import { SCENES, type SceneKey, getSceneByHash } from './config/scenes';
 import { MEDALS_DATA } from './config/medals';
 import { CAMERAS_DATA } from './config/cameras';
-import { loadAlbumPhotos, type AlbumPhoto } from './config/album';
+import { loadAlbumPhotos, ALBUM_COLLECTIONS, type AlbumPhoto } from './config/album';
 import { assetUrl } from './config/assets';
 
 import { TentScene } from './scenes/TentScene';
@@ -95,9 +95,10 @@ export default function App() {
 
   const [autoRotate, setAutoRotate] = useState<boolean>(false);
 
-  // Выбор конкретной медали и камеры
+  // Выбор конкретной медали, камеры и альбома
   const [selectedMedalIndex, setSelectedMedalIndex] = useState<number>(0);
   const [selectedCameraIndex, setSelectedCameraIndex] = useState<number>(0);
+  const [selectedAlbumIndex, setSelectedAlbumIndex] = useState<number>(0);
 
   // Модальные окна конкурса
   const [activeContestModal, setActiveContestModal] = useState<SectionKey | null>(null);
@@ -140,13 +141,17 @@ export default function App() {
   const currentSceneDef = SCENES.find((s) => s.key === currentSceneKey) || SCENES[0];
   const activeMedal = MEDALS_DATA[selectedMedalIndex] || MEDALS_DATA[0];
   const activeCamera = CAMERAS_DATA[selectedCameraIndex] || CAMERAS_DATA[0];
+  const activeAlbum = ALBUM_COLLECTIONS[selectedAlbumIndex] || ALBUM_COLLECTIONS[0];
+  const activeAlbumPhotos = selectedAlbumIndex === 0 ? photos : (activeAlbum.staticPhotos ?? []);
+  const lightboxPhotos = currentSceneKey === 'album' ? activeAlbumPhotos : photos;
 
   const isAnyModalOpen = activeContestModal !== null || isLightboxOpen || isMagazineModalOpen;
   const isNightTent = currentSceneKey === 'tent';
   const useNightSkybox = currentSceneKey !== 'panorama360';
   const skyboxUrl = assetUrl(useNightSkybox ? './images/360_night.png' : './images/360_01.webp');
 
-  const hasBottomSelector = currentSceneKey === 'medals' || currentSceneKey === 'cameras';
+  const hasBottomSelector =
+    currentSceneKey === 'medals' || currentSceneKey === 'cameras' || currentSceneKey === 'album';
 
   return (
     <div
@@ -312,13 +317,10 @@ export default function App() {
       {currentSceneKey === 'album' && (
         <div className="museum-card">
           <PaperCardStamps />
-          <div className="museum-card-tag">Архивный фотоальбом</div>
-          <h3>«Афганский репортаж»</h3>
-          <div className="museum-card-subtitle">Полный авторский архив 1984–1986 гг.</div>
-          <p>
-            Уникальная фотохроника войны, снятая на фотоаппараты ФЭД-2 и «Зенит».
-            Все снимки отреставрированы и переданы в музейные фонды.
-          </p>
+          <div className="museum-card-tag">{activeAlbum.tag}</div>
+          <h3>{activeAlbum.title}</h3>
+          <div className="museum-card-subtitle">{activeAlbum.subtitle}</div>
+          <p>{activeAlbum.description}</p>
           <button
             className="album-open-all-btn"
             onClick={() => {
@@ -327,7 +329,9 @@ export default function App() {
             }}
           >
             <Images size={16} />
-            {photos.length > 0 ? `Смотреть все ${photos.length} фото` : 'Открыть фотоальбом'}
+            {activeAlbumPhotos.length > 0
+              ? `Смотреть все ${activeAlbumPhotos.length} фото`
+              : 'Открыть фотоальбом'}
           </button>
         </div>
       )}
@@ -359,6 +363,25 @@ export default function App() {
                 onClick={() => setSelectedCameraIndex(idx)}
               >
                 {c.name.split(' ')[0]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {currentSceneKey === 'album' && (
+        <div className="sub-selector-container">
+          <div className="sub-selector-bar">
+            {ALBUM_COLLECTIONS.map((album, idx) => (
+              <button
+                key={album.id}
+                className={`sub-pill-btn ${idx === selectedAlbumIndex ? 'active' : ''}`}
+                onClick={() => {
+                  setSelectedAlbumIndex(idx);
+                  setCurrentPhotoIndex(0);
+                }}
+              >
+                {album.pillLabel}
               </button>
             ))}
           </div>
@@ -481,11 +504,12 @@ export default function App() {
             </SceneErrorBoundary>
           )}
 
-          {/* Зал 2: Фотоальбом «Афганский репортаж» */}
+          {/* Зал 2: Фотоальбом */}
           {currentSceneKey === 'album' && (
-            <SceneErrorBoundary resetKey="album">
+            <SceneErrorBoundary resetKey={activeAlbum.id}>
               <AlbumScene
-                photos={photos}
+                key={activeAlbum.id}
+                photos={activeAlbumPhotos}
                 onOpenLightbox={(idx) => {
                   setCurrentPhotoIndex(idx);
                   setIsLightboxOpen(true);
@@ -553,7 +577,7 @@ export default function App() {
 
       {/* 9. Полноэкранный просмотрщик фотографий альбома (Lightbox) */}
       <LightboxModal
-        photos={photos}
+        photos={lightboxPhotos}
         currentIndex={currentPhotoIndex}
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
