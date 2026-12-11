@@ -1,6 +1,6 @@
 import { useState, useEffect, Suspense, lazy } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { OrbitControls, useTexture, Html, Preload } from '@react-three/drei';
+import { OrbitControls, useTexture, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import {
   ArrowLeft,
@@ -26,9 +26,16 @@ const Panorama360Scene = lazy(() =>
   import('./scenes/Panorama360Scene').then((m) => ({ default: m.Panorama360Scene }))
 );
 
-import { ContestModal, type SectionKey } from './components/ContestModal';
-import { LightboxModal } from './components/LightboxModal';
-import { MagazineModal } from './components/MagazineModal';
+import type { SectionKey } from './components/ContestModal';
+const ContestModal = lazy(() =>
+  import('./components/ContestModal').then((m) => ({ default: m.ContestModal }))
+);
+const LightboxModal = lazy(() =>
+  import('./components/LightboxModal').then((m) => ({ default: m.LightboxModal }))
+);
+const MagazineModal = lazy(() =>
+  import('./components/MagazineModal').then((m) => ({ default: m.MagazineModal }))
+);
 import { SceneErrorBoundary } from './components/SceneErrorBoundary';
 import { GlossaryText } from './components/GlossaryTerm';
 
@@ -565,32 +572,37 @@ export default function App() {
             </SceneErrorBoundary>
           )}
 
-          <Preload all />
         </Suspense>
       </Canvas>
 
-      {/* 8. Конкурсные модальные окна (биография, аудио, видео, память, источники) */}
-      <ContestModal
-        activeModal={activeContestModal}
-        onClose={() => setActiveContestModal(null)}
-      />
+      {/* 8–10. Лениво загружаемые модальные окна (подгружаются только при открытии) */}
+      <Suspense fallback={null}>
+        {activeContestModal && (
+          <ContestModal
+            activeModal={activeContestModal}
+            onClose={() => setActiveContestModal(null)}
+          />
+        )}
 
-      {/* 9. Полноэкранный просмотрщик фотографий альбома (Lightbox) */}
-      <LightboxModal
-        photos={lightboxPhotos}
-        currentIndex={currentPhotoIndex}
-        isOpen={isLightboxOpen}
-        onClose={() => setIsLightboxOpen(false)}
-        onSelectIndex={setCurrentPhotoIndex}
-      />
+        {isLightboxOpen && (
+          <LightboxModal
+            photos={lightboxPhotos}
+            currentIndex={currentPhotoIndex}
+            isOpen={isLightboxOpen}
+            onClose={() => setIsLightboxOpen(false)}
+            onSelectIndex={setCurrentPhotoIndex}
+          />
+        )}
 
-      {/* 10. Полноэкранный просмотрщик периодики и статей (журналы и газеты) */}
-      <MagazineModal
-        isOpen={isMagazineModalOpen}
-        currentIndex={currentMagazineIndex}
-        onClose={() => setIsMagazineModalOpen(false)}
-        onSelectIndex={setCurrentMagazineIndex}
-      />
+        {isMagazineModalOpen && (
+          <MagazineModal
+            isOpen={isMagazineModalOpen}
+            currentIndex={currentMagazineIndex}
+            onClose={() => setIsMagazineModalOpen(false)}
+            onSelectIndex={setCurrentMagazineIndex}
+          />
+        )}
+      </Suspense>
 
       {/* 11. Поверхностные ретро-слои (плёночное зерно и потёртости) */}
       <div className="retro-noise-overlay" aria-hidden="true" />

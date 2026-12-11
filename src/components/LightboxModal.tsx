@@ -36,6 +36,18 @@ export function LightboxModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, currentIndex, photos.length, onClose, onSelectIndex]);
 
+  // Ленивая предзагрузка только соседних снимков (предыдущий и следующий)
+  useEffect(() => {
+    if (!isOpen || photos.length <= 1) return;
+    const prevIdx = (currentIndex - 1 + photos.length) % photos.length;
+    const nextIdx = (currentIndex + 1) % photos.length;
+    [prevIdx, nextIdx].forEach((idx) => {
+      const preloadImg = new Image();
+      preloadImg.decoding = 'async';
+      preloadImg.src = photos[idx].src;
+    });
+  }, [isOpen, currentIndex, photos]);
+
   if (!isOpen || photos.length === 0) return null;
 
   const current = photos[currentIndex];
@@ -78,7 +90,12 @@ export function LightboxModal({
           </button>
 
           <div className="lightbox-image-wrapper">
-            <img src={current.src} alt={displayName} className="lightbox-image" />
+            <img
+              src={current.src}
+              alt={displayName}
+              className="lightbox-image"
+              decoding="async"
+            />
             {current.description && (
               <p className="lightbox-caption">{current.description}</p>
             )}
@@ -100,7 +117,12 @@ export function LightboxModal({
                 onClick={() => onSelectIndex(idx)}
                 title={thumbLabel}
               >
-                <img src={p.src} alt={thumbLabel} />
+                <img
+                  src={p.src}
+                  alt={thumbLabel}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             );
           })}

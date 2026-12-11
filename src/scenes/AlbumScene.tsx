@@ -1,8 +1,106 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useTexture, Html } from '@react-three/drei';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { loadAlbumPhotos, type AlbumPhoto } from '../config/album';
 import { Maximize2 } from 'lucide-react';
+
+const THUMB_MAX_W = 512;
+const THUMB_MAX_H = 384;
+const MAX_CONCURRENT_LOADS = 4;
+
+const textureCache = new Map<string, THREE.Texture>();
+const pendingListeners = new Map<string, Set<(tex: THREE.Texture | null) => void>>();
+const loadQueue: string[] = [];
+let activeLoads = 0;
+
+function pumpTextureQueue() {
+  while (activeLoads < MAX_CONCURRENT_LOADS && loadQueue.length > 0) {
+    const src = loadQueue.shift()!;
+    if (textureCache.has(src)) {
+      const cached = textureCache.get(src)!;
+      pendingListeners.get(src)?.forEach((cb) => cb(cached));
+      pendingListeners.delete(src);
+      continue;
+    }
+
+    activeLoads++;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
+    img.onload = async () => {
+      try {
+        if (typeof img.decode === 'function') {
+          await img.decode().catch(() => {});
+        }
+        const scale = Math.min(THUMB_MAX_W / img.naturalWidth, THUMB_MAX_H / img.naturalHeight, 1);
+        const w = Math.max(1, Math.round(img.naturalWidth * scale));
+        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, w, h);
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.needsUpdate = true;
+        textureCache.set(src, tex);
+        pendingListeners.get(src)?.forEach((cb) => cb(tex));
+      } catch {
+        pendingListeners.get(src)?.forEach((cb) => cb(null));
+      } finally {
+        pendingListeners.delete(src);
+        activeLoads--;
+        pumpTextureQueue();
+      }
+    };
+    img.onerror = () => {
+      pendingListeners.get(src)?.forEach((cb) => cb(null));
+      pendingListeners.delete(src);
+      activeLoads--;
+      pumpTextureQueue();
+    };
+    img.src = src;
+  }
+}
+
+function useLazyAlbumTexture(src: string, shouldLoad: boolean): THREE.Texture | null {
+  const [texture, setTexture] = useState<THREE.Texture | null>(() => textureCache.get(src) ?? null);
+
+  useEffect(() => {
+    const cached = textureCache.get(src);
+    if (cached) {
+      setTexture(cached);
+      return;
+    }
+    if (!shouldLoad) return;
+
+    let cancelled = false;
+    const listener = (tex: THREE.Texture | null) => {
+      if (!cancelled && tex) setTexture(tex);
+    };
+
+    let set = pendingListeners.get(src);
+    if (!set) {
+      set = new Set();
+      pendingListeners.set(src, set);
+      loadQueue.push(src);
+    }
+    set.add(listener);
+    pumpTextureQueue();
+
+    return () => {
+      cancelled = true;
+      pendingListeners.get(src)?.delete(listener);
+    };
+  }, [src, shouldLoad]);
+
+  return texture;
+}
 
 interface AlbumSceneProps {
   photos?: AlbumPhoto[];
@@ -27,7 +125,20 @@ function PhotoCard3D({
   hidden?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
-  const texture = useTexture(photo.src);
+  const [shouldLoad, setShouldLoad] = useState(() => textureCache.has(photo.src));
+  const texture = useLazyAlbumTexture(photo.src, shouldLoad);
+  const cardVec = useMemo(() => new THREE.Vector3(...position), [position]);
+  const camDirRef = useRef(new THREE.Vector3());
+  const toCardRef = useRef(new THREE.Vector3());
+
+  useFrame(({ camera }) => {
+    if (shouldLoad) return;
+    camera.getWorldDirection(camDirRef.current);
+    toCardRef.current.copy(cardVec).sub(camera.position).normalize();
+    if (camDirRef.current.dot(toCardRef.current) > -0.15) {
+      setShouldLoad(true);
+    }
+  });
   const cardLabel = photo.name
     ? `№ ${index + 1}: ${photo.name.length > 24 ? `${photo.name.slice(0, 24)}...` : photo.name}`
     : `Снимок № ${index + 1}`;
@@ -74,13 +185,21 @@ function PhotoCard3D({
       {/* Лицевая сторона фотографии (к центру пространства) */}
       <mesh position={[0, 0, 0.023]}>
         <planeGeometry args={[1.5, 1.1]} />
-        <meshBasicMaterial map={texture} />
+        {texture ? (
+          <meshBasicMaterial map={texture} />
+        ) : (
+          <meshStandardMaterial color="#28313d" roughness={0.8} metalness={0.05} />
+        )}
       </mesh>
 
       {/* Тыльная сторона фотографии (видна при внешнем облёте) */}
       <mesh position={[0, 0, -0.023]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[1.5, 1.1]} />
-        <meshBasicMaterial map={texture} />
+        {texture ? (
+          <meshBasicMaterial map={texture} />
+        ) : (
+          <meshStandardMaterial color="#28313d" roughness={0.8} metalness={0.05} />
+        )}
       </mesh>
 
       {/* Подсказка при наведении (скрыта при модальных окнах) */}
