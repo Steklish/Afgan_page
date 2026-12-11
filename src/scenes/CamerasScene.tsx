@@ -2,12 +2,10 @@ import React, { Suspense, useMemo } from 'react';
 import * as THREE from 'three';
 import { useGLTF, Center } from '@react-three/drei';
 import { CAMERAS_DATA, type CameraItem } from '../config/cameras';
-import { Hotspot } from '../components/Hotspot';
 import type { SectionKey } from '../components/ContestModal';
-import { Eye, Film, Aperture } from 'lucide-react';
 
 interface CamerasSceneProps {
-  onSelectSection: (key: SectionKey) => void;
+  onSelectSection?: (key: SectionKey) => void;
   selectedCameraIndex: number;
   hidden?: boolean;
 }
@@ -162,9 +160,7 @@ function GlbCameraLoader({ camera }: { camera: CameraItem }) {
 }
 
 export function CamerasScene({
-  onSelectSection,
-  selectedCameraIndex,
-  hidden = false
+  selectedCameraIndex
 }: CamerasSceneProps) {
   const camera = CAMERAS_DATA[selectedCameraIndex] || CAMERAS_DATA[0];
 
@@ -184,36 +180,6 @@ export function CamerasScene({
       {/* Модель фотоаппарата */}
       <group position={[0, 0.1, 0]}>
         <RealOrMockCamera camera={camera} />
-
-        {/* Интерактивный хотспот: Оптика и объектив */}
-        <Hotspot 
-          position={[0, -0.05, 0.72]} 
-          icon={<Aperture size={18} />} 
-          label={`Оптика: ${camera.lens}`} 
-          onClick={() => onSelectSection('sources')} 
-          color="#38bdf8"
-          hidden={hidden}
-        />
-
-        {/* Интерактивный хотспот: Дальномер и видоискатель */}
-        <Hotspot 
-          position={[-0.55, 0.45, 0.25]} 
-          icon={<Eye size={18} />} 
-          label="Видоискатель и съемка навскидку" 
-          onClick={() => onSelectSection('biography')} 
-          color="#f59e0b"
-          hidden={hidden}
-        />
-
-        {/* Интерактивный хотспот: Пленка и архивы */}
-        <Hotspot 
-          position={[0.55, 0.45, 0.25]} 
-          icon={<Film size={18} />} 
-          label="Пленка и полевая фотолаборатория" 
-          onClick={() => onSelectSection('memory')} 
-          color="#10b981"
-          hidden={hidden}
-        />
       </group>
     </group>
   );
