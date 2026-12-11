@@ -519,7 +519,7 @@ export default function App() {
               <OrbitControls
                 enablePan={true}
                 minDistance={0.5}
-                maxDistance={10.5}
+                maxDistance={18}
                 target={[0, 0, 0]}
                 autoRotate={autoRotate}
                 autoRotateSpeed={0.4}

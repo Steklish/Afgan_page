@@ -20,7 +20,7 @@ export interface AlbumPhoto {
   location?: string;
 }
 
-export const ALBUM_MANIFEST_URL = assetUrl('./album/album.json');
+export const ALBUM_MANIFEST_URL = assetUrl('./album/afghan_report.json');
 export const ALBUM_IMAGES_BASE = './album/photos/';
 
 export interface AlbumCollection {

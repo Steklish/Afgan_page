@@ -1,0 +1,704 @@
+[
+  {
+    "id": 1,
+    "path": "./album/photos/Афганский репортаж/000.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 2,
+    "path": "./album/photos/Афганский репортаж/101-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 3,
+    "path": "./album/photos/Афганский репортаж/101.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 4,
+    "path": "./album/photos/Афганский репортаж/102.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 5,
+    "path": "./album/photos/Афганский репортаж/103.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 6,
+    "path": "./album/photos/Афганский репортаж/104.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 7,
+    "path": "./album/photos/Афганский репортаж/105.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 8,
+    "path": "./album/photos/Афганский репортаж/106.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 9,
+    "path": "./album/photos/Афганский репортаж/107-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 10,
+    "path": "./album/photos/Афганский репортаж/107.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 11,
+    "path": "./album/photos/Афганский репортаж/108-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 12,
+    "path": "./album/photos/Афганский репортаж/109.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 13,
+    "path": "./album/photos/Афганский репортаж/110.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 14,
+    "path": "./album/photos/Афганский репортаж/111.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 15,
+    "path": "./album/photos/Афганский репортаж/114.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 16,
+    "path": "./album/photos/Афганский репортаж/201.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 17,
+    "path": "./album/photos/Афганский репортаж/202-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 18,
+    "path": "./album/photos/Афганский репортаж/203.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 19,
+    "path": "./album/photos/Афганский репортаж/209-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 20,
+    "path": "./album/photos/Афганский репортаж/210.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 21,
+    "path": "./album/photos/Афганский репортаж/211-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 22,
+    "path": "./album/photos/Афганский репортаж/212.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 23,
+    "path": "./album/photos/Афганский репортаж/213-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 24,
+    "path": "./album/photos/Афганский репортаж/214.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 25,
+    "path": "./album/photos/Афганский репортаж/215.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 26,
+    "path": "./album/photos/Афганский репортаж/216.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 27,
+    "path": "./album/photos/Афганский репортаж/217.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 28,
+    "path": "./album/photos/Афганский репортаж/218-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 29,
+    "path": "./album/photos/Афганский репортаж/219.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 30,
+    "path": "./album/photos/Афганский репортаж/220-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 31,
+    "path": "./album/photos/Афганский репортаж/220-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 32,
+    "path": "./album/photos/Афганский репортаж/302-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 33,
+    "path": "./album/photos/Афганский репортаж/303.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 34,
+    "path": "./album/photos/Афганский репортаж/304.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 35,
+    "path": "./album/photos/Афганский репортаж/305.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 36,
+    "path": "./album/photos/Афганский репортаж/306.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 37,
+    "path": "./album/photos/Афганский репортаж/307.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 38,
+    "path": "./album/photos/Афганский репортаж/308-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 39,
+    "path": "./album/photos/Афганский репортаж/308-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 40,
+    "path": "./album/photos/Афганский репортаж/309.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 41,
+    "path": "./album/photos/Афганский репортаж/310-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 42,
+    "path": "./album/photos/Афганский репортаж/311.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 43,
+    "path": "./album/photos/Афганский репортаж/312.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 44,
+    "path": "./album/photos/Афганский репортаж/313.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 45,
+    "path": "./album/photos/Афганский репортаж/401-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 46,
+    "path": "./album/photos/Афганский репортаж/402.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 47,
+    "path": "./album/photos/Афганский репортаж/403.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 48,
+    "path": "./album/photos/Афганский репортаж/404.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 49,
+    "path": "./album/photos/Афганский репортаж/501.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 50,
+    "path": "./album/photos/Афганский репортаж/505.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 51,
+    "path": "./album/photos/Афганский репортаж/506.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 52,
+    "path": "./album/photos/Афганский репортаж/507.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 53,
+    "path": "./album/photos/Афганский репортаж/509-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 54,
+    "path": "./album/photos/Афганский репортаж/510.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 55,
+    "path": "./album/photos/Афганский репортаж/511.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 56,
+    "path": "./album/photos/Афганский репортаж/512.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 57,
+    "path": "./album/photos/Афганский репортаж/513.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 58,
+    "path": "./album/photos/Афганский репортаж/515.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 59,
+    "path": "./album/photos/Афганский репортаж/516.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 60,
+    "path": "./album/photos/Афганский репортаж/517.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 61,
+    "path": "./album/photos/Афганский репортаж/518.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 62,
+    "path": "./album/photos/Афганский репортаж/519-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 63,
+    "path": "./album/photos/Афганский репортаж/520.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 64,
+    "path": "./album/photos/Афганский репортаж/521.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 65,
+    "path": "./album/photos/Афганский репортаж/522.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 66,
+    "path": "./album/photos/Афганский репортаж/523.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 67,
+    "path": "./album/photos/Афганский репортаж/524.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 68,
+    "path": "./album/photos/Афганский репортаж/525.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 69,
+    "path": "./album/photos/Афганский репортаж/526.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 70,
+    "path": "./album/photos/Афганский репортаж/527-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 71,
+    "path": "./album/photos/Афганский репортаж/528.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 72,
+    "path": "./album/photos/Афганский репортаж/529.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 73,
+    "path": "./album/photos/Афганский репортаж/530-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 74,
+    "path": "./album/photos/Афганский репортаж/531-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 75,
+    "path": "./album/photos/Афганский репортаж/532.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 76,
+    "path": "./album/photos/Афганский репортаж/534.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 77,
+    "path": "./album/photos/Афганский репортаж/537-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 78,
+    "path": "./album/photos/Афганский репортаж/538-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 79,
+    "path": "./album/photos/Афганский репортаж/539-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 80,
+    "path": "./album/photos/Афганский репортаж/540-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 81,
+    "path": "./album/photos/Афганский репортаж/541-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 82,
+    "path": "./album/photos/Афганский репортаж/541-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 83,
+    "path": "./album/photos/Афганский репортаж/542-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 84,
+    "path": "./album/photos/Афганский репортаж/542-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 85,
+    "path": "./album/photos/Афганский репортаж/543.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 86,
+    "path": "./album/photos/Афганский репортаж/544.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 87,
+    "path": "./album/photos/Афганский репортаж/545.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 88,
+    "path": "./album/photos/Афганский репортаж/546-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 89,
+    "path": "./album/photos/Афганский репортаж/547-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 90,
+    "path": "./album/photos/Афганский репортаж/548-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 91,
+    "path": "./album/photos/Афганский репортаж/549.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 92,
+    "path": "./album/photos/Афганский репортаж/550.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 93,
+    "path": "./album/photos/Афганский репортаж/551.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 94,
+    "path": "./album/photos/Афганский репортаж/552.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 95,
+    "path": "./album/photos/Афганский репортаж/553-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 96,
+    "path": "./album/photos/Афганский репортаж/554.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 97,
+    "path": "./album/photos/Афганский репортаж/555.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 98,
+    "path": "./album/photos/Афганский репортаж/557.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 99,
+    "path": "./album/photos/Афганский репортаж/558.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 100,
+    "path": "./album/photos/Афганский репортаж/559.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 101,
+    "path": "./album/photos/Афганский репортаж/560.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 102,
+    "path": "./album/photos/Афганский репортаж/563-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 103,
+    "path": "./album/photos/Афганский репортаж/563-2.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 104,
+    "path": "./album/photos/Афганский репортаж/564.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 105,
+    "path": "./album/photos/Афганский репортаж/565.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 106,
+    "path": "./album/photos/Афганский репортаж/566.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 107,
+    "path": "./album/photos/Афганский репортаж/567.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 108,
+    "path": "./album/photos/Афганский репортаж/568.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 109,
+    "path": "./album/photos/Афганский репортаж/569.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 110,
+    "path": "./album/photos/Афганский репортаж/601.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 111,
+    "path": "./album/photos/Афганский репортаж/602.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 112,
+    "path": "./album/photos/Афганский репортаж/603.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 113,
+    "path": "./album/photos/Афганский репортаж/604.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 114,
+    "path": "./album/photos/Афганский репортаж/605-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 115,
+    "path": "./album/photos/Афганский репортаж/606-1.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 116,
+    "path": "./album/photos/Афганский репортаж/607.jpg",
+    "name": "",
+    "description": ""
+  },
+  {
+    "id": 117,
+    "path": "./album/photos/Афганский репортаж/608-1.jpg",
+    "name": "",
+    "description": ""
+  }
+]
