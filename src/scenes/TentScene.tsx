@@ -1,12 +1,9 @@
 import { useState, useEffect, useMemo, Suspense } from 'react';
-import { useGLTF, Center, useTexture } from '@react-three/drei';
-import * as THREE from 'three';
+import { useGLTF, Center } from '@react-three/drei';
 import { Hotspot } from '../components/Hotspot';
 import { MagazineTableItem } from '../components/MagazineTableItem';
 import { MAGAZINES_DATA } from '../config/magazines';
-import { MEDALS_DATA } from '../config/medals';
 import { assetUrl } from '../config/assets';
-import { buildMedalReliefMaps } from '../utils/medalRelief';
 import type { SceneKey } from '../config/scenes';
 import type { SectionKey } from '../components/ContestModal';
 import {
@@ -235,47 +232,96 @@ function PressDesk({
 }
 
 // Миниатюра реальной награды с картой нормалей для настольного футляра
-function TrayMedalMiniature({
-  imageFile,
-  position,
-  size = 0.115
+// Облегчённые схематичные 3D-миниатюры наград для футляра в палатке (без текстур и карт нормалей)
+type SchematicMedalKind = 'otvaga' | 'afghan_people' | 'internationalist' | 'paratrooper';
+
+function SchematicTrayMedal({
+  kind,
+  position
 }: {
-  imageFile: string;
+  kind: SchematicMedalKind;
   position: [number, number, number];
-  size?: number;
 }) {
-  const sourceTex = useTexture(imageFile);
+  if (kind === 'paratrooper') {
+    return (
+      <group position={position}>
+        {/* Красная звезда сверху */}
+        <mesh position={[0, 0.004, -0.042]} castShadow>
+          <cylinderGeometry args={[0.007, 0.007, 0.003, 5]} />
+          <meshStandardMaterial color="#dc2626" metalness={0.5} roughness={0.3} />
+        </mesh>
+        {/* Белый купол парашюта */}
+        <mesh position={[0, 0.003, -0.025]} scale={[1.15, 1, 0.85]} castShadow>
+          <cylinderGeometry args={[0.022, 0.022, 0.004, 16]} />
+          <meshStandardMaterial color="#f8fafc" roughness={0.35} metalness={0.1} />
+        </mesh>
+        {/* Синяя основа строп */}
+        <mesh position={[0, 0.0025, 0.002]} rotation={[Math.PI / 2, 0, Math.PI]} castShadow>
+          <coneGeometry args={[0.024, 0.045, 3]} />
+          <meshStandardMaterial color="#1d4ed8" roughness={0.35} metalness={0.2} />
+        </mesh>
+        {/* Золотая накладка «10» и самолёт */}
+        <mesh position={[0, 0.0055, -0.004]} castShadow>
+          <boxGeometry args={[0.014, 0.002, 0.018]} />
+          <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.22} />
+        </mesh>
+        {/* Золотая подвеска-ромб */}
+        <mesh position={[0, 0.0025, 0.036]} rotation={[0, Math.PI / 4, 0]} castShadow>
+          <boxGeometry args={[0.015, 0.003, 0.015]} />
+          <meshStandardMaterial color="#fbbf24" metalness={0.9} roughness={0.22} />
+        </mesh>
+      </group>
+    );
+  }
 
-  const maps = useMemo(() => {
-    const img = sourceTex.image as HTMLImageElement | undefined;
-    if (!img) return null;
-    return buildMedalReliefMaps(img, 256);
-  }, [sourceTex]);
-
-  useEffect(() => {
-    return () => {
-      maps?.dispose();
-    };
-  }, [maps]);
-
-  if (!maps) return null;
+  const isOtvaga = kind === 'otvaga';
+  const isAfghan = kind === 'afghan_people';
+  const metalColor = isAfghan ? '#d4af37' : '#cbd5e1';
+  const ribbonBase = isOtvaga ? '#94a3b8' : isAfghan ? '#4b6b7a' : '#38bdf8';
+  const stripeColor = isOtvaga ? '#1e3a8a' : isAfghan ? '#b89e55' : '#dc2626';
 
   return (
-    <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
-      <planeGeometry args={[size, size, 16, 16]} />
-      <meshStandardMaterial
-        map={maps.albedoMap}
-        normalMap={maps.normalMap}
-        normalScale={new THREE.Vector2(1.8, 1.8)}
-        displacementMap={maps.displacementMap}
-        displacementScale={0.006}
-        roughnessMap={maps.roughnessMap}
-        metalness={0.62}
-        roughness={0.55}
-        transparent
-        alphaTest={0.1}
-      />
-    </mesh>
+    <group position={position}>
+      {/* Колодка / лента */}
+      <mesh position={[0, 0.003, -0.028]} castShadow>
+        <boxGeometry args={[0.044, 0.005, 0.036]} />
+        <meshStandardMaterial color={ribbonBase} roughness={0.75} metalness={0.08} />
+      </mesh>
+      {/* Полосы на колодке */}
+      <mesh position={[-0.015, 0.0058, -0.028]}>
+        <boxGeometry args={[0.006, 0.001, 0.036]} />
+        <meshStandardMaterial color={stripeColor} roughness={0.7} />
+      </mesh>
+      <mesh position={[0.015, 0.0058, -0.028]}>
+        <boxGeometry args={[0.006, 0.001, 0.036]} />
+        <meshStandardMaterial color={stripeColor} roughness={0.7} />
+      </mesh>
+      {/* Соединительное ушко */}
+      <mesh position={[0, 0.0025, -0.006]} castShadow>
+        <cylinderGeometry args={[0.005, 0.005, 0.003, 12]} />
+        <meshStandardMaterial color={metalColor} metalness={0.88} roughness={0.25} />
+      </mesh>
+      {/* Диск медали */}
+      <mesh position={[0, 0.003, 0.022]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.026, 0.026, 0.005, 24]} />
+        <meshStandardMaterial color={metalColor} metalness={0.85} roughness={0.25} />
+      </mesh>
+      {/* Рельефный акцент в центре медали */}
+      <mesh position={[0, 0.006, 0.022]}>
+        <cylinderGeometry args={[0.016, 0.016, 0.0015, 16]} />
+        <meshStandardMaterial
+          color={isAfghan ? '#b91c1c' : isOtvaga ? '#94a3b8' : '#b45309'}
+          metalness={0.5}
+          roughness={0.35}
+        />
+      </mesh>
+      {isAfghan && (
+        <mesh position={[0, 0.007, 0.026]}>
+          <boxGeometry args={[0.02, 0.001, 0.007]} />
+          <meshStandardMaterial color="#16a34a" roughness={0.4} metalness={0.2} />
+        </mesh>
+      )}
+    </group>
   );
 }
 
@@ -359,29 +405,11 @@ function MedalsTrayItem({ position, onClick }: { position: [number, number, numb
         <meshStandardMaterial color="#2c1a10" roughness={0.75} />
       </mesh>
 
-      {/* 4 реальные награды с картами нормалей на бархатной подушке */}
-      <Suspense fallback={null}>
-        <TrayMedalMiniature
-          imageFile={MEDALS_DATA[0].imageFile}
-          position={[-0.088, 0.021, -0.056]}
-          size={0.115}
-        />
-        <TrayMedalMiniature
-          imageFile={MEDALS_DATA[1].imageFile}
-          position={[0.088, 0.021, -0.056]}
-          size={0.115}
-        />
-        <TrayMedalMiniature
-          imageFile={MEDALS_DATA[2].imageFile}
-          position={[-0.088, 0.021, 0.058]}
-          size={0.105}
-        />
-        <TrayMedalMiniature
-          imageFile={MEDALS_DATA[4].imageFile}
-          position={[0.088, 0.021, 0.058]}
-          size={0.115}
-        />
-      </Suspense>
+      {/* 4 схематичные 3D-миниатюры наград на бархатной подушке (быстрая загрузка) */}
+      <SchematicTrayMedal kind="otvaga" position={[-0.088, 0.021, -0.056]} />
+      <SchematicTrayMedal kind="afghan_people" position={[0.088, 0.021, -0.056]} />
+      <SchematicTrayMedal kind="internationalist" position={[-0.088, 0.021, 0.058]} />
+      <SchematicTrayMedal kind="paratrooper" position={[0.088, 0.021, 0.058]} />
     </group>
   );
 }
