@@ -56,23 +56,6 @@ export const MEDALS_DATA: MedalItem[] = [
     normalIntensity: 2.3
   },
   {
-    id: 'gvardia',
-    title: 'Нагрудный знак «Гвардия»',
-    subtitle: 'Знак гвардейской десантной доблести',
-    type: 'guard',
-    year: '1984',
-    authority: 'МО СССР',
-    categoryLabel: 'Гвардейский знак',
-    citation: 'Знак принадлежности к прославленному 350-му гвардейскому парашютно-десантному Краснознаменному ордена Суворова полку («полтинник») 103-й Витебской гвардейской дивизии ВДВ.',
-    contextNote: 'Носился на правой стороне груди как символ верности традициям гвардейцев-десантников ВДВ.',
-    imageFile: assetUrl('./images/medals/gvardia.jpg'),
-    modelFile: assetUrl('./models/medals/badge_gvardia.glb'),
-    ribbonColors: ['#dc2626', '#ffffff'],
-    metalColor: '#fbbf24',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
-  },
-  {
     id: 'paratrooper',
     title: 'Знак «Парашютист-отличник»',
     subtitle: 'Квалификационный знак ВДВ',
