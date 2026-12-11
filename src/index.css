@@ -1809,8 +1809,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   13. Тема зала наград (тактическая сетка, оливковый металл, бумага и скроллбар)
-   Применяется только при активной сцене медалей (.app-root--medals)
+   13. Единая тема проекта (тактическая сетка, оливковый металл, бумага и скроллбар)
    ========================================================================== */
 .medals-tactical-grid {
   position: fixed;
@@ -1825,10 +1824,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Оливковые металлические плашки с заклёпками по углам */
-.app-root--medals .header-overlay,
-.app-root--medals .location-badge,
-.app-root--medals .sub-selector-bar,
-.app-root--medals .sources-btn {
+.header-overlay,
+.location-badge,
+.sub-selector-bar,
+.sources-btn,
+.salang-panel {
   background-color: #2b3120;
   background-image:
     radial-gradient(circle, #e2c683 0%, #9b7f40 52%, rgba(30, 35, 22, 0) 72%),
@@ -1851,12 +1851,16 @@ h1, h2, h3, h4, h5, h6 {
     inset 0 -1px 0 rgba(0, 0, 0, 0.45);
 }
 
-.app-root--medals .header-overlay {
+.header-overlay:not(.tent-header-overlay) {
   border-radius: 8px;
   padding: 0.95rem 1.25rem;
 }
 
-.app-root--medals .subscene-title-wrap h2 {
+.header-overlay.tent-header-overlay {
+  border-radius: 9px;
+}
+
+.subscene-title-wrap h2 {
   font-family: 'Merriweather', Georgia, serif;
   font-size: 1.22rem;
   font-weight: 700;
@@ -1866,17 +1870,17 @@ h1, h2, h3, h4, h5, h6 {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
-.app-root--medals .subscene-title-wrap p {
+.subscene-title-wrap p {
   color: #d6d2c0;
   font-size: 0.78rem;
 }
 
-.app-root--medals .location-badge {
+.location-badge {
   border-radius: 7px;
   padding: 0.42rem 1.35rem;
 }
 
-.app-root--medals .location-badge-title {
+.location-badge-title {
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1884,20 +1888,21 @@ h1, h2, h3, h4, h5, h6 {
   color: #efe3c4;
 }
 
-.app-root--medals .autorotate-toggle-btn {
+.autorotate-toggle-btn {
   background: rgba(16, 20, 12, 0.65);
   border: 1px solid rgba(201, 179, 119, 0.3);
   border-radius: 5px;
   color: #e5dcc5;
 }
 
-.app-root--medals .autorotate-toggle-btn:hover {
+.autorotate-toggle-btn:hover {
   background: rgba(28, 34, 20, 0.85);
   color: #ffffff;
 }
 
 /* Правая карточка — архивный бумажный формуляр */
-.app-root--medals .museum-card.museum-card--rich {
+.museum-card,
+.museum-card.museum-card--rich {
   background: linear-gradient(162deg, #f4ebd4 0%, #eadbb8 58%, #dfc99c 100%);
   border: 1px solid #b89e6f;
   border-radius: 10px;
@@ -1943,19 +1948,19 @@ h1, h2, h3, h4, h5, h6 {
   transform: rotate(-14deg);
 }
 
-.app-root--medals .museum-card-tag {
+.museum-card-tag {
   color: #6b5336;
   font-weight: 700;
 }
 
-.app-root--medals .salang-interactive-hint {
+.museum-card .salang-interactive-hint {
   color: #7b6344;
   background: transparent;
   border: none;
   padding-right: 0;
 }
 
-.app-root--medals .museum-card h3 {
+.museum-card h3 {
   font-family: 'Merriweather', Georgia, serif;
   font-size: 1.24rem;
   font-weight: 700;
@@ -1963,78 +1968,88 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.3rem;
 }
 
-.app-root--medals .museum-card-subtitle {
+.museum-card-subtitle {
   color: #54412c;
   font-family: 'Merriweather', Georgia, serif;
   font-size: 0.78rem;
 }
 
-.app-root--medals .museum-ribbon-bar {
+.museum-ribbon-bar {
   border-color: rgba(66, 50, 32, 0.38);
 }
 
-.app-root--medals .museum-telemetry-grid .salang-stat-box {
+.museum-telemetry-grid .salang-stat-box {
   background: rgba(255, 250, 238, 0.56);
   border: 1px solid rgba(145, 116, 72, 0.48);
   border-radius: 6px;
 }
 
-.app-root--medals .museum-telemetry-grid .salang-stat-value {
+.museum-telemetry-grid .salang-stat-value {
   color: #1f1710;
   font-weight: 700;
 }
 
-.app-root--medals .museum-telemetry-grid .salang-stat-label {
+.museum-telemetry-grid .salang-stat-label {
   color: #6b5336;
 }
 
-.app-root--medals .museum-card p {
+.museum-specs-list {
+  background: rgba(255, 250, 238, 0.52);
+  border: 1px solid rgba(145, 116, 72, 0.42);
+  color: #34271a;
+}
+
+.museum-specs-list strong {
+  color: #5c310e;
+}
+
+.museum-card p {
   color: #34271a;
   font-size: 0.81rem;
   line-height: 1.52;
 }
 
-.app-root--medals .museum-callout {
+.museum-callout {
   background: rgba(204, 152, 74, 0.16);
   border: 1px solid rgba(168, 118, 48, 0.34);
   border-left: 3px solid #b45309;
   color: #462a0e;
 }
 
-.app-root--medals .museum-callout svg {
+.museum-callout svg {
   color: #9a4708;
 }
 
-.app-root--medals .museum-card-note {
+.museum-card-note {
   border-top: 1px dashed rgba(120, 92, 54, 0.38);
   color: #5e4931;
 }
 
-.app-root--medals .museum-card-note code {
+.museum-card-note code {
   background: rgba(92, 68, 38, 0.1);
   color: #3b2a19;
   border: 1px solid rgba(92, 68, 38, 0.22);
 }
 
-.app-root--medals .museum-card--rich .salang-term {
+.museum-card--rich .salang-term {
   color: #5c310e;
   border-bottom-color: #8a5624;
   background: rgba(180, 120, 42, 0.1);
 }
 
-.app-root--medals .museum-card--rich .salang-term:hover,
-.app-root--medals .museum-card--rich .salang-term:focus-visible {
+.museum-card--rich .salang-term:hover,
+.museum-card--rich .salang-term:focus-visible {
   background: rgba(180, 120, 42, 0.22);
   color: #3b1c04;
 }
 
-/* Нижняя панель выбора наград + кастомный скроллбар */
-.app-root--medals .sub-selector-container {
+/* Нижняя панель выбора экспонатов + кастомный скроллбар */
+.sub-selector-container {
   bottom: 1rem;
   max-width: min(860px, calc(100vw - 16rem));
 }
 
-.app-root--medals .sub-selector-bar {
+.sub-selector-bar {
   border-radius: 8px;
   padding: 0.55rem 0.9rem 0.5rem;
   gap: 0.45rem;
@@ -2042,27 +2057,27 @@ h1, h2, h3, h4, h5, h6 {
   scrollbar-color: #d6c394 rgba(14, 18, 11, 0.85);
 }
 
-.app-root--medals .sub-selector-bar::-webkit-scrollbar {
+.sub-selector-bar::-webkit-scrollbar {
   height: 8px;
 }
 
-.app-root--medals .sub-selector-bar::-webkit-scrollbar-track {
+.sub-selector-bar::-webkit-scrollbar-track {
   background: rgba(14, 18, 11, 0.85);
   border-radius: 999px;
   border: 1px solid rgba(201, 179, 119, 0.22);
 }
 
-.app-root--medals .sub-selector-bar::-webkit-scrollbar-thumb {
+.sub-selector-bar::-webkit-scrollbar-thumb {
   background: linear-gradient(90deg, #bfa977, #e4d4ab);
   border-radius: 999px;
   border: 1px solid rgba(35, 40, 26, 0.7);
 }
 
-.app-root--medals .sub-selector-bar::-webkit-scrollbar-thumb:hover {
+.sub-selector-bar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(90deg, #d3be8b, #f2e5c2);
 }
 
-.app-root--medals .sub-pill-btn {
+.sub-pill-btn {
   border-radius: 5px;
   padding: 0.34rem 0.82rem;
   background: rgba(18, 22, 13, 0.66);
@@ -2071,34 +2086,37 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.78rem;
 }
 
-.app-root--medals .sub-pill-btn:hover {
+.sub-pill-btn:hover {
   background: rgba(34, 41, 24, 0.9);
   border-color: rgba(226, 206, 152, 0.5);
   color: #ffffff;
 }
 
-.app-root--medals .sub-pill-btn.active {
+.sub-pill-btn.active {
   background: #b91c1c;
   border-color: #ef4444;
   color: #ffffff;
   box-shadow: 0 0 12px rgba(185, 28, 28, 0.55);
 }
 
-.app-root--medals .controls-hint {
-  bottom: 4.95rem;
-  left: 1.25rem;
+.controls-hint {
   background: rgba(34, 39, 25, 0.82);
   border: 1px solid rgba(201, 179, 119, 0.3);
   color: #dcd4bc;
   font-size: 0.72rem;
 }
 
+.app-root--has-selector .controls-hint {
+  bottom: 4.95rem;
+  left: 1.25rem;
+}
+
 @media (max-width: 900px) {
-  .app-root--medals .sub-selector-container {
+  .sub-selector-container {
     max-width: 94vw;
   }
 
-  .app-root--medals .controls-hint {
+  .app-root--has-selector .controls-hint {
     display: none;
   }
 }

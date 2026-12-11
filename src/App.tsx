@@ -33,6 +33,22 @@ import { SceneErrorBoundary } from './components/SceneErrorBoundary';
 import { GlossaryText } from './components/GlossaryTerm';
 
 // Панорамный фон (Skybox)
+function PaperCardStamps() {
+  return (
+    <div className="medals-paper-stamps" aria-hidden="true">
+      <span className="medals-stamp-secret">СЕКРЕТНО</span>
+      <svg className="medals-paper-ornament" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="0.9" />
+        <circle cx="50" cy="50" r="18" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" />
+        <path d="M50 4V16M50 84V96M4 50H16M84 50H96" stroke="currentColor" strokeWidth="1.1" />
+        <path d="M18 18L26 26M74 74L82 82M82 18L74 26M26 74L18 82" stroke="currentColor" strokeWidth="0.9" />
+        <polygon points="50,35 54,46 65,50 54,54 50,65 46,54 35,50 46,46" stroke="currentColor" strokeWidth="0.9" />
+      </svg>
+    </div>
+  );
+}
+
 function PanoramaSkybox({ url }: { url: string }) {
   const texture = useTexture(url);
   const { scene } = useThree();
@@ -130,14 +146,14 @@ export default function App() {
   const useNightSkybox = currentSceneKey !== 'panorama360';
   const skyboxUrl = assetUrl(useNightSkybox ? './images/360_night.png' : './images/360_01.webp');
 
+  const hasBottomSelector = currentSceneKey === 'medals' || currentSceneKey === 'cameras';
+
   return (
     <div
-      className={`app-root ${currentSceneKey === 'medals' ? 'app-root--medals' : ''} ${isAnyModalOpen ? 'modal-open' : ''}`}
+      className={`app-root ${hasBottomSelector ? 'app-root--has-selector' : ''} ${isAnyModalOpen ? 'modal-open' : ''}`}
       style={{ width: '100vw', height: '100vh', position: 'relative' }}
     >
-      {currentSceneKey === 'medals' && (
-        <div className="medals-tactical-grid" aria-hidden="true" />
-      )}
+      <div className="medals-tactical-grid" aria-hidden="true" />
       {/* 1. Верхняя навигационная панель выставки */}
       <div className={`header-overlay ${currentSceneKey === 'tent' ? 'tent-header-overlay' : ''}`}>
         {currentSceneKey === 'tent' ? (
@@ -173,17 +189,7 @@ export default function App() {
       {/* 2. Правая музейная карточка экспоната */}
       {currentSceneKey === 'medals' && (
         <div className="museum-card museum-card--rich">
-          <div className="medals-paper-stamps" aria-hidden="true">
-            <span className="medals-stamp-secret">СЕКРЕТНО</span>
-            <svg className="medals-paper-ornament" viewBox="0 0 100 100" fill="none">
-              <circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
-              <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="0.9" />
-              <circle cx="50" cy="50" r="18" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" />
-              <path d="M50 4V16M50 84V96M4 50H16M84 50H96" stroke="currentColor" strokeWidth="1.1" />
-              <path d="M18 18L26 26M74 74L82 82M82 18L74 26M26 74L18 82" stroke="currentColor" strokeWidth="0.9" />
-              <polygon points="50,35 54,46 65,50 54,54 50,65 46,54 35,50 46,46" stroke="currentColor" strokeWidth="0.9" />
-            </svg>
-          </div>
+          <PaperCardStamps />
           <div className="museum-card-top">
             <div className="museum-card-tag">Наградной формуляр</div>
             <span className="salang-interactive-hint">наведите на термины</span>
@@ -240,6 +246,7 @@ export default function App() {
 
       {currentSceneKey === 'cameras' && (
         <div className="museum-card museum-card--rich">
+          <PaperCardStamps />
           <div className="museum-card-top">
             <div className="museum-card-tag">Фотоаппаратура военкора</div>
             <span className="salang-interactive-hint">наведите на термины</span>
@@ -304,6 +311,7 @@ export default function App() {
 
       {currentSceneKey === 'album' && (
         <div className="museum-card">
+          <PaperCardStamps />
           <div className="museum-card-tag">Архивный фотоальбом</div>
           <h3>«Афганский репортаж»</h3>
           <div className="museum-card-subtitle">Полный авторский архив 1984–1986 гг.</div>
