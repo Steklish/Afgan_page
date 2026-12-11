@@ -14,6 +14,10 @@ export interface MedalItem {
   modelFile: string;
   ribbonColors: string[];
   metalColor: string;
+  /** Глубина 3D-искажения (смещения вершин) по карте высот. По умолчанию: 0.08 (рекомендуемо 0.02–0.15) */
+  displacementScale?: number;
+  /** Интенсивность рельефа карты нормалей (глубина теней и бликов). По умолчанию: 2.3 (рекомендуемо 0.8–4.0) */
+  normalIntensity?: number;
 }
 
 export const MEDALS_DATA: MedalItem[] = [
@@ -30,7 +34,9 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/otvaga.jpg'),
     modelFile: assetUrl('./models/medals/medal_otvaga.glb'),
     ribbonColors: ['#94a3b8', '#1e3a8a', '#94a3b8'],
-    metalColor: '#e2e8f0'
+    metalColor: '#e2e8f0',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
   },
   {
     id: 'afghan_people',
@@ -45,7 +51,9 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/afghan_people.jpg'),
     modelFile: assetUrl('./models/medals/medal_afghan_people.glb'),
     ribbonColors: ['#047857', '#dc2626', '#000000'],
-    metalColor: '#d97706'
+    metalColor: '#d97706',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
   },
   {
     id: 'gvardia',
@@ -60,7 +68,9 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/gvardia.jpg'),
     modelFile: assetUrl('./models/medals/badge_gvardia.glb'),
     ribbonColors: ['#dc2626', '#ffffff'],
-    metalColor: '#fbbf24'
+    metalColor: '#fbbf24',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
   },
   {
     id: 'paratrooper',
@@ -75,7 +85,9 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/paratrooper.jpg'),
     modelFile: assetUrl('./models/medals/badge_paratrooper.glb'),
     ribbonColors: ['#0284c7', '#ffffff'],
-    metalColor: '#cbd5e1'
+    metalColor: '#cbd5e1',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
   },
   {
     id: 'internationalist',
@@ -90,7 +102,9 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/internationalist.jpg'),
     modelFile: assetUrl('./models/medals/badge_internationalist.glb'),
     ribbonColors: ['#dc2626', '#fbbf24'],
-    metalColor: '#fbbf24'
+    metalColor: '#fbbf24',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
   },
   {
     id: 'anniversary',
@@ -105,6 +119,76 @@ export const MEDALS_DATA: MedalItem[] = [
     imageFile: assetUrl('./images/medals/anniversary.jpg'),
     modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
     ribbonColors: ['#16a34a', '#dc2626', '#f59e0b'],
-    metalColor: '#f59e0b'
+    metalColor: '#f59e0b',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
+  },
+  {
+    id: '70_years_vs',
+    title: '«70 лет Вооружённых Сил СССР»',
+    subtitle: 'Юбилейная государственная медаль (1918–1988)',
+    type: 'anniversary',
+    year: '1988',
+    authority: 'ПВС СССР',
+    categoryLabel: 'Юбилейная медаль',
+    citation: 'Учреждена Указом Президиума Верховного Совета СССР от 28 января 1988 года к 70-й годовщине Советской Армии и Военно-Морского Флота. Награждались военнослужащие кадра и ветераны боевых действий.',
+    contextNote: 'Носилась на мундире воинов-интернационалистов рядом с боевыми наградами за службу в ОКСВА.',
+    imageFile: assetUrl('./images/medals/70_years_vs.jpg'),
+    modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
+    ribbonColors: ['#dc2626', '#16a34a', '#0284c7', '#f59e0b'],
+    metalColor: '#d4af37',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
+  },
+  {
+    id: 'memory_20',
+    title: '«Наша честь и наша память»',
+    subtitle: 'К 20-летию вывода советских войск (1989–2009)',
+    type: 'anniversary',
+    year: '2009',
+    authority: 'РБ / БСВВА',
+    categoryLabel: 'Памятная медаль',
+    citation: 'Памятная медаль Белорусского союза ветеранов войны в Афганистане с изображением монумента «Сынам Отечества, которые погибли за его пределами» на Острове Мужества и Скорби в Минске.',
+    contextNote: 'Вручена ветеранам-десантникам Республики Беларусь в честь 20-й годовщины вывода 40-й армии.',
+    imageFile: assetUrl('./images/medals/memory_20.jpg'),
+    modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
+    ribbonColors: ['#dc2626', '#16a34a', '#ffffff'],
+    metalColor: '#eab308',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
+  },
+  {
+    id: 'vdv_80',
+    title: '«Воздушно-десантные войска — 80 лет»',
+    subtitle: 'Юбилейная медаль ВДВ (1930–2010)',
+    type: 'airborne',
+    year: '2010',
+    authority: 'Союз десантников',
+    categoryLabel: 'Юбилей ВДВ',
+    citation: 'Памятная медаль к 80-летию образования Воздушно-десантных войск СССР и стран СНГ. На аверсе — раскрытый купол парашюта, два самолёта и юбилейная дата.',
+    contextNote: 'Символ верности десантному братству «Крылатой гвардии» и традициям 103-й гв. ВДД.',
+    imageFile: assetUrl('./images/medals/vdv_80.jpg'),
+    modelFile: assetUrl('./models/medals/badge_paratrooper.glb'),
+    ribbonColors: ['#0284c7', '#16a34a', '#f59e0b'],
+    metalColor: '#cbd5e1',
+    displacementScale: 0.08,
+    normalIntensity: 2.3
+  },
+  {
+    id: 'veteran_103',
+    title: 'Знак «Ветеран 103 гв. ВДД»',
+    subtitle: 'Памятный знак 103-й Витебской гвардейской дивизии ВДВ',
+    type: 'guard',
+    year: '1990–2010-е',
+    authority: 'Ветераны 103 ВДД',
+    categoryLabel: 'Ветеранский знак',
+    citation: 'Ветеранский нагрудный знак прославленной 103-й гвардейской воздушно-десантной ордена Ленина Краснознамённой ордена Кутузова дивизии с изображением боевой машины десанта БМД, гвардейского знамени и парашюта.',
+    contextNote: 'Алексей Козлов проходил срочную службу в 350-м гвардейском парашютно-десантном полку 103-й гв. ВДД.',
+    imageFile: assetUrl('./images/medals/veteran_103.jpg'),
+    modelFile: assetUrl('./models/medals/badge_gvardia.glb'),
+    ribbonColors: ['#dc2626', '#fbbf24'],
+    metalColor: '#f59e0b',
+    displacementScale: 0.09,
+    normalIntensity: 2.5
   }
 ];
