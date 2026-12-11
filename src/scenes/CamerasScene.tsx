@@ -1,4 +1,5 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useMemo } from 'react';
+import * as THREE from 'three';
 import { useGLTF, Center } from '@react-three/drei';
 import { CAMERAS_DATA, type CameraItem } from '../config/cameras';
 import { Hotspot } from '../components/Hotspot';
@@ -136,13 +137,26 @@ function RealOrMockCamera({ camera }: { camera: CameraItem }) {
 
 function GlbCameraLoader({ camera }: { camera: CameraItem }) {
   const { scene } = useGLTF(camera.modelFile);
+
+  const { clonedScene, normalizedScale } = useMemo(() => {
+    const clone = scene.clone(true);
+    clone.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+    const box = new THREE.Box3().setFromObject(clone);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const scale = maxDim > 0 ? 1.65 / maxDim : 1;
+    return { clonedScene: clone, normalizedScale: scale };
+  }, [scene]);
+
   return (
     <Center position={[0, 0, 0]}>
-      <primitive 
-        object={scene} 
-        scale={16} 
-        rotation={[0, Math.PI / 2, 0]} 
-      />
+      <primitive object={clonedScene} scale={normalizedScale} />
     </Center>
   );
 }
