@@ -2112,12 +2112,185 @@ h1, h2, h3, h4, h5, h6 {
   left: 1.25rem;
 }
 
+.mobile-info-toggle-btn,
+.mobile-card-close-btn {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .sub-selector-container {
-    max-width: 94vw;
+  canvas {
+    touch-action: none;
   }
 
+  .header-overlay:not(.tent-header-overlay) {
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
+    max-width: none;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .subscene-header-nav {
+    gap: 0.35rem;
+  }
+
+  .back-to-tent-btn {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.76rem;
+  }
+
+  .subscene-title-wrap h2 {
+    font-size: 0.96rem;
+    margin-top: 0.1rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .subscene-title-wrap p {
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .location-badge {
+    top: auto;
+    bottom: 0.65rem;
+    left: 0.65rem;
+    transform: none;
+    padding: 0.35rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .app-root--has-selector .location-badge {
+    bottom: 4.35rem;
+  }
+
+  .mobile-info-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    position: fixed;
+    bottom: 4.35rem;
+    right: 0.65rem;
+    z-index: 20;
+    background-color: #2b3120;
+    background-image: linear-gradient(175deg, rgba(64, 72, 48, 0.95) 0%, rgba(38, 43, 28, 0.97) 100%);
+    border: 1px solid rgba(201, 179, 119, 0.5);
+    color: #efe3c4;
+    border-radius: 6px;
+    padding: 0.4rem 0.78rem;
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  }
+
+  .mobile-info-toggle-btn.active {
+    background: #b91c1c;
+    border-color: #ef4444;
+    color: #ffffff;
+  }
+
+  .museum-card,
+  .museum-card.museum-card--rich {
+    display: none;
+  }
+
+  .museum-card.mobile-card-open,
+  .museum-card.museum-card--rich.mobile-card-open {
+    display: block;
+    position: fixed;
+    top: auto;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 7.1rem;
+    width: auto;
+    max-width: none;
+    max-height: 52vh;
+    overflow-y: auto;
+    z-index: 30;
+    padding: 0.9rem 1rem;
+  }
+
+  .mobile-card-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 5;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(92, 68, 38, 0.16);
+    border: 1px solid rgba(92, 68, 38, 0.32);
+    color: #3b2a19;
+    cursor: pointer;
+    margin-left: 0.5rem;
+  }
+
+  .medals-stamp-secret {
+    right: 44px;
+    top: 10px;
+  }
+
+  .sub-selector-container {
+    left: 0.65rem;
+    right: 3.55rem;
+    bottom: 0.65rem;
+    transform: none;
+    max-width: none;
+    align-items: stretch;
+  }
+
+  .sub-selector-bar {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .sources-btn {
+    bottom: 0.65rem;
+    right: 0.65rem;
+    padding: 0.52rem 0.65rem;
+    border-radius: 8px;
+  }
+
+  .sources-btn .sources-btn-label {
+    display: none;
+  }
+
+  .controls-hint,
   .app-root--has-selector .controls-hint {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .location-badge-title {
+    display: none;
+  }
+
+  .museum-telemetry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .museum-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .modal-card {
+    width: calc(100vw - 1.25rem);
+    max-height: 88vh;
+    padding: 1rem;
+  }
+
+  .lightbox-container {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    padding: 0.65rem;
   }
 }

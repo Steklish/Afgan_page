@@ -9,7 +9,9 @@ import {
   FileText,
   Images,
   Shield,
-  Camera
+  Camera,
+  Info,
+  X
 } from 'lucide-react';
 
 import { SCENES, type SceneKey, getSceneByHash } from './config/scenes';
@@ -106,6 +108,7 @@ export default function App() {
   const [selectedMedalIndex, setSelectedMedalIndex] = useState<number>(0);
   const [selectedCameraIndex, setSelectedCameraIndex] = useState<number>(0);
   const [selectedAlbumIndex, setSelectedAlbumIndex] = useState<number>(0);
+  const [isMobileCardOpen, setIsMobileCardOpen] = useState<boolean>(false);
 
   // Модальные окна конкурса
   const [activeContestModal, setActiveContestModal] = useState<SectionKey | null>(null);
@@ -142,6 +145,7 @@ export default function App() {
     if (scene) {
       window.location.hash = `#/${scene.hash}`;
       setCurrentSceneKey(key);
+      setIsMobileCardOpen(false);
     }
   };
 
@@ -202,7 +206,14 @@ export default function App() {
 
       {/* 2. Правая музейная карточка экспоната */}
       {currentSceneKey === 'medals' && (
-        <div className="museum-card museum-card--rich">
+        <div className={`museum-card museum-card--rich ${isMobileCardOpen ? 'mobile-card-open' : ''}`}>
+          <button
+            className="mobile-card-close-btn"
+            onClick={() => setIsMobileCardOpen(false)}
+            aria-label="Свернуть карточку"
+          >
+            <X size={16} />
+          </button>
           <PaperCardStamps />
           <div className="museum-card-top">
             <div className="museum-card-tag">Наградной формуляр</div>
@@ -259,7 +270,14 @@ export default function App() {
       )}
 
       {currentSceneKey === 'cameras' && (
-        <div className="museum-card museum-card--rich">
+        <div className={`museum-card museum-card--rich ${isMobileCardOpen ? 'mobile-card-open' : ''}`}>
+          <button
+            className="mobile-card-close-btn"
+            onClick={() => setIsMobileCardOpen(false)}
+            aria-label="Свернуть карточку"
+          >
+            <X size={16} />
+          </button>
           <PaperCardStamps />
           <div className="museum-card-top">
             <div className="museum-card-tag">Фотоаппаратура военкора</div>
@@ -324,7 +342,14 @@ export default function App() {
       )}
 
       {currentSceneKey === 'album' && (
-        <div className="museum-card">
+        <div className={`museum-card ${isMobileCardOpen ? 'mobile-card-open' : ''}`}>
+          <button
+            className="mobile-card-close-btn"
+            onClick={() => setIsMobileCardOpen(false)}
+            aria-label="Свернуть карточку"
+          >
+            <X size={16} />
+          </button>
           <PaperCardStamps />
           <div className="museum-card-tag">{activeAlbum.tag}</div>
           <h3>{activeAlbum.title}</h3>
@@ -395,6 +420,18 @@ export default function App() {
             ))}
           </div>
         </div>
+      )}
+
+      {/* Мобильная кнопка открытия/скрытия карточки экспоната */}
+      {hasBottomSelector && (
+        <button
+          className={`mobile-info-toggle-btn ${isMobileCardOpen ? 'active' : ''}`}
+          onClick={() => setIsMobileCardOpen((v) => !v)}
+          aria-expanded={isMobileCardOpen}
+        >
+          {isMobileCardOpen ? <X size={14} /> : <Info size={14} />}
+          <span>{isMobileCardOpen ? 'Скрыть' : currentSceneKey === 'medals' ? 'Формуляр' : 'Описание'}</span>
+        </button>
       )}
 
       {/* 4. Бейдж локации и кнопка авто-вращения */}
