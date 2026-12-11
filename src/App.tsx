@@ -437,7 +437,9 @@ export default function App() {
       {/* 4. Бейдж локации и кнопка авто-вращения */}
       <div className="location-badge">
         <Compass size={17} className="location-badge-icon" />
-        <span className="location-badge-title">{currentSceneDef.badge}</span>
+        <span className="location-badge-title">
+          {currentSceneDef.badge === '--' ? 'Штабная палатка' : currentSceneDef.badge}
+        </span>
         {currentSceneKey !== 'panorama360' && (
           <button
             className="autorotate-toggle-btn"

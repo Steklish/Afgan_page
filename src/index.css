@@ -2123,11 +2123,45 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .header-overlay:not(.tent-header-overlay) {
-    top: 0.65rem;
-    left: 0.65rem;
-    right: 0.65rem;
+    top: 0.6rem;
+    left: 0.6rem;
+    right: 0.6rem;
     max-width: none;
-    padding: 0.65rem 0.85rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .header-overlay.tent-header-overlay,
+  .header-overlay.tent-header-overlay:hover,
+  .header-overlay.tent-header-overlay:focus-within,
+  .header-overlay.tent-header-overlay:active {
+    top: 0.6rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    max-width: none;
+    padding: 0.55rem 0.8rem;
+    cursor: default;
+  }
+
+  .header-overlay.tent-header-overlay h1,
+  .header-overlay.tent-header-overlay:hover h1,
+  .header-overlay.tent-header-overlay:focus-within h1 {
+    font-size: 1.25rem;
+    line-height: 1.15;
+    margin-bottom: 0.2rem;
+  }
+
+  .header-overlay.tent-header-overlay .header-desc,
+  .header-overlay.tent-header-overlay:hover .header-desc,
+  .header-overlay.tent-header-overlay:focus-within .header-desc {
+    max-height: none;
+    opacity: 1;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .header-overlay.tent-header-overlay .header-desc h2 {
+    font-size: 0.78rem;
+    margin-bottom: 0.15rem;
   }
 
   .subscene-header-nav {
@@ -2155,15 +2189,17 @@ h1, h2, h3, h4, h5, h6 {
 
   .location-badge {
     top: auto;
-    bottom: 0.65rem;
-    left: 0.65rem;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    right: auto;
     transform: none;
-    padding: 0.35rem 0.65rem;
+    padding: 0.34rem 0.65rem;
     gap: 0.4rem;
+    max-width: calc(100vw - 4.4rem);
   }
 
   .app-root--has-selector .location-badge {
-    bottom: 4.35rem;
+    bottom: 4.65rem;
   }
 
   .mobile-info-toggle-btn {
@@ -2171,8 +2207,8 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     gap: 0.38rem;
     position: fixed;
-    bottom: 4.35rem;
-    right: 0.65rem;
+    bottom: 4.65rem;
+    right: 0.6rem;
     z-index: 20;
     background-color: #2b3120;
     background-image: linear-gradient(175deg, rgba(64, 72, 48, 0.95) 0%, rgba(38, 43, 28, 0.97) 100%);
