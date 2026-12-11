@@ -69,19 +69,17 @@ function pumpTextureQueue() {
 }
 
 function useLazyAlbumTexture(src: string, shouldLoad: boolean): THREE.Texture | null {
-  const [texture, setTexture] = useState<THREE.Texture | null>(() => textureCache.get(src) ?? null);
+  const [loadedTexture, setLoadedTexture] = useState<THREE.Texture | null>(
+    () => textureCache.get(src) ?? null
+  );
+  const cached = textureCache.get(src);
 
   useEffect(() => {
-    const cached = textureCache.get(src);
-    if (cached) {
-      setTexture(cached);
-      return;
-    }
-    if (!shouldLoad) return;
+    if (textureCache.has(src) || !shouldLoad) return;
 
     let cancelled = false;
     const listener = (tex: THREE.Texture | null) => {
-      if (!cancelled && tex) setTexture(tex);
+      if (!cancelled && tex) setLoadedTexture(tex);
     };
 
     let set = pendingListeners.get(src);
@@ -99,7 +97,7 @@ function useLazyAlbumTexture(src: string, shouldLoad: boolean): THREE.Texture | 
     };
   }, [src, shouldLoad]);
 
-  return texture;
+  return cached ?? loadedTexture;
 }
 
 interface AlbumSceneProps {
@@ -150,6 +148,13 @@ function PhotoCard3D({
   }, []);
 
   const cardScale = hovered ? 1.07 : 1;
+  const imgEl = texture?.image as { width?: number; height?: number } | undefined;
+  const aspect = imgEl?.width && imgEl?.height ? imgEl.width / imgEl.height : 1.5 / 1.1;
+  const maxSpan = 1.55;
+  const photoW = aspect >= 1 ? maxSpan : maxSpan * aspect;
+  const photoH = aspect >= 1 ? maxSpan / aspect : maxSpan;
+  const frameW = photoW + 0.14;
+  const frameH = photoH + 0.14;
 
   return (
     <group
@@ -174,7 +179,7 @@ function PhotoCard3D({
     >
       {/* Рамка и паспарту фотографии */}
       <mesh position={[0, 0, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.65, 1.25, 0.04]} />
+        <boxGeometry args={[frameW, frameH, 0.04]} />
         <meshStandardMaterial
           color={hovered ? '#475569' : '#1e242d'}
           roughness={0.55}
@@ -184,7 +189,7 @@ function PhotoCard3D({
 
       {/* Лицевая сторона фотографии (к центру пространства) */}
       <mesh position={[0, 0, 0.023]}>
-        <planeGeometry args={[1.5, 1.1]} />
+        <planeGeometry args={[photoW, photoH]} />
         {texture ? (
           <meshBasicMaterial map={texture} />
         ) : (
@@ -194,7 +199,7 @@ function PhotoCard3D({
 
       {/* Тыльная сторона фотографии (видна при внешнем облёте) */}
       <mesh position={[0, 0, -0.023]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[1.5, 1.1]} />
+        <planeGeometry args={[photoW, photoH]} />
         {texture ? (
           <meshBasicMaterial map={texture} />
         ) : (
@@ -204,7 +209,7 @@ function PhotoCard3D({
 
       {/* Подсказка при наведении (скрыта при модальных окнах) */}
       {!hidden && hovered && (
-        <Html distanceFactor={9} position={[0, -0.78, 0.05]} center zIndexRange={[1, 5]}>
+        <Html distanceFactor={9} position={[0, -(frameH / 2 + 0.16), 0.05]} center zIndexRange={[1, 5]}>
           <button
             className="album-card-btn"
             onClick={(e) => {
