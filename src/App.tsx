@@ -132,9 +132,12 @@ export default function App() {
 
   return (
     <div
-      className={`app-root ${isAnyModalOpen ? 'modal-open' : ''}`}
+      className={`app-root ${currentSceneKey === 'medals' ? 'app-root--medals' : ''} ${isAnyModalOpen ? 'modal-open' : ''}`}
       style={{ width: '100vw', height: '100vh', position: 'relative' }}
     >
+      {currentSceneKey === 'medals' && (
+        <div className="medals-tactical-grid" aria-hidden="true" />
+      )}
       {/* 1. Верхняя навигационная панель выставки */}
       <div className={`header-overlay ${currentSceneKey === 'tent' ? 'tent-header-overlay' : ''}`}>
         {currentSceneKey === 'tent' ? (
@@ -170,6 +173,12 @@ export default function App() {
       {/* 2. Правая музейная карточка экспоната */}
       {currentSceneKey === 'medals' && (
         <div className="museum-card museum-card--rich">
+          <div className="medals-paper-stamps" aria-hidden="true">
+            <span className="medals-stamp-secret">СЕКРЕТНО</span>
+            <div className="medals-stamp-seal">
+              <span>ЦАМО РФ</span>
+            </div>
+          </div>
           <div className="museum-card-top">
             <div className="museum-card-tag">Наградной формуляр</div>
             <span className="salang-interactive-hint">наведите на термины</span>
@@ -447,11 +456,7 @@ export default function App() {
           {/* Зал 1: Медали и награды */}
           {currentSceneKey === 'medals' && (
             <SceneErrorBoundary resetKey={selectedMedalIndex}>
-              <MedalsScene
-                onSelectSection={setActiveContestModal}
-                selectedMedalIndex={selectedMedalIndex}
-                hidden={isAnyModalOpen}
-              />
+              <MedalsScene selectedMedalIndex={selectedMedalIndex} />
               <OrbitControls
                 enablePan={false}
                 minDistance={1.4}
