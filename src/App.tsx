@@ -175,9 +175,14 @@ export default function App() {
         <div className="museum-card museum-card--rich">
           <div className="medals-paper-stamps" aria-hidden="true">
             <span className="medals-stamp-secret">СЕКРЕТНО</span>
-            <div className="medals-stamp-seal">
-              <span>ЦАМО РФ</span>
-            </div>
+            <svg className="medals-paper-ornament" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" />
+              <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="0.9" />
+              <circle cx="50" cy="50" r="18" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 2" />
+              <path d="M50 4V16M50 84V96M4 50H16M84 50H96" stroke="currentColor" strokeWidth="1.1" />
+              <path d="M18 18L26 26M74 74L82 82M82 18L74 26M26 74L18 82" stroke="currentColor" strokeWidth="0.9" />
+              <polygon points="50,35 54,46 65,50 54,54 50,65 46,54 35,50 46,46" stroke="currentColor" strokeWidth="0.9" />
+            </svg>
           </div>
           <div className="museum-card-top">
             <div className="museum-card-tag">Наградной формуляр</div>
