@@ -35,8 +35,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/medal_otvaga.glb'),
     ribbonColors: ['#94a3b8', '#1e3a8a', '#94a3b8'],
     metalColor: '#e2e8f0',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: 'afghan_people',
@@ -52,8 +52,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/medal_afghan_people.glb'),
     ribbonColors: ['#047857', '#dc2626', '#000000'],
     metalColor: '#d97706',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.045,
+    normalIntensity: 1.7
   },
   {
     id: 'paratrooper',
@@ -69,8 +69,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/badge_paratrooper.glb'),
     ribbonColors: ['#0284c7', '#ffffff'],
     metalColor: '#cbd5e1',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.02,
+    normalIntensity: 2.0
   },
   {
     id: 'internationalist',
@@ -86,8 +86,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/badge_internationalist.glb'),
     ribbonColors: ['#dc2626', '#fbbf24'],
     metalColor: '#fbbf24',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: 'anniversary',
@@ -103,8 +103,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
     ribbonColors: ['#16a34a', '#dc2626', '#f59e0b'],
     metalColor: '#f59e0b',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: '70_years_vs',
@@ -120,8 +120,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
     ribbonColors: ['#dc2626', '#16a34a', '#0284c7', '#f59e0b'],
     metalColor: '#d4af37',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: 'memory_20',
@@ -137,8 +137,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/medal_anniversary.glb'),
     ribbonColors: ['#dc2626', '#16a34a', '#ffffff'],
     metalColor: '#eab308',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: 'vdv_80',
@@ -154,8 +154,8 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/badge_paratrooper.glb'),
     ribbonColors: ['#0284c7', '#16a34a', '#f59e0b'],
     metalColor: '#cbd5e1',
-    displacementScale: 0.08,
-    normalIntensity: 2.3
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   },
   {
     id: 'veteran_103',
@@ -171,7 +171,7 @@ export const MEDALS_DATA: MedalItem[] = [
     modelFile: assetUrl('./models/medals/badge_gvardia.glb'),
     ribbonColors: ['#dc2626', '#fbbf24'],
     metalColor: '#f59e0b',
-    displacementScale: 0.09,
-    normalIntensity: 2.5
+    displacementScale: 0.03,
+    normalIntensity: 8.3
   }
 ];
